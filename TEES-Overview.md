@@ -1,4 +1,6 @@
-# The training, development and test datasets
+# TEES event extraction process
+
+[[TEES-process.png|frame|alt=Example sentence with events|width=500px|align=center]]
 
 # Training, Classification and Models
 
