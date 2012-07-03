@@ -1,8 +1,9 @@
+
 # Turku Event Extraction System
 
 This wiki is the main center for documentation on the Turku Event Extraction System (TEES).
 
-## Documentation
+# Documentation
 1. [Quick Start](https://github.com/jbjorne/TEES/wiki/QuickStart)
 1. [Introduction to Event Extraction](https://github.com/jbjorne/TEES/wiki/Introduction)
 1. [TEES Overview](https://github.com/jbjorne/TEES/wiki/TEES-Overview)
