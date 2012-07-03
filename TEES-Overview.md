@@ -12,9 +12,11 @@ The model file is simply a zip-archive (or uncompressed directory), containing a
 
 TEES provides precomputed models for all the BioNLP'11, BioNLP'09 and DDI Shared Task corpora. These models come in pairs, with a _devel_ model using the training set for learning and the devel set for parameter optimization, and a _test_ model, using both training and devel sets for learning and the parameters from the _devel_ model. A _devel_ model is used when adapting TEES for a new task, with the _test_ model left for determining the final performance of the system on a usually hidden test set. When TEES is used for text mining, the _test_ model should be used, as it has been trained on a larger set of data.
 
+The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
+
 | Model | Shared Task | Description | Devel F-score | Test F-score |
 |:-----------|:-----------|:-----------|:-----------|:-----------|
-| GE | [BioNLP'11](https://sites.google.com/site/bionlpst/) | [GENIA Event Extraction](https://sites.google.com/site/bionlpst/home/genia-event-extraction-genia) | 55.20/52.81/38.01** | 52.57/?/28.12** |
+| GE | [BioNLP'11](https://sites.google.com/site/bionlpst/) | [GENIA Event Extraction](https://sites.google.com/site/bionlpst/home/genia-event-extraction-genia) | 55.20 / 52.81 / 38.01 ** | 52.57 / ? / 28.12 ** |
 | EPI | [BioNLP'11](https://sites.google.com/site/bionlpst/) | [Epigenetics and Post-translational Modifications](https://sites.google.com/site/bionlpst/home/epigenetics-and-post-translational-modifications) | ? | ? |
 | ID | [BioNLP'11](https://sites.google.com/site/bionlpst/) | [Infectious Diseases](https://sites.google.com/site/bionlpst/home/infectious-diseases) | ? | ? |
 | BB | [BioNLP'11](https://sites.google.com/site/bionlpst/) | [Bacteria Biotopes](https://sites.google.com/site/bionlpst/home/bacteria-biotopes) | ? | ? |
