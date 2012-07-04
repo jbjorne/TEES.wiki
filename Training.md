@@ -14,7 +14,9 @@ Finally, the remove connection switch (-c) allows you to send the time-consuming
 
 If the remote connection is not set when training, all the SVM models are trained on the local machine, which can be a very time consuming process. If you have access to a cluster computer, using a remote connection can save a lot of time.
 
-If you are running train.py within the cluster environment, all you need to do to use parallel processing, is to define your job scheduler type with the -c switch. Supported values are "SLURM", "PBS" and "LSF", referring to those job scheduling systems.
+If you are running train.py within the cluster environment, all you need to do to use parallel processing, is to define your job scheduler type with the -c switch. Supported values are "SLURM", "PBS" and "LSF", referring to those job scheduling systems. For example, in a SLURM environment, use the parameter
+
+`-c SLURM`
 
 Occasionally you might want to run the actual training process on your local computer, but still use the cluster for fast parallel training of the SVMs. This can be useful for example if your cluster environment doesn't support Python, meaning you can't run most of TEES there. To make such a remote connection, you have to define a remote connection. For example, you might give the train.py the following -c (connection) parameter:
 
@@ -31,3 +33,23 @@ A remote connection like this is quite a lot to type every time you run train.py
 Now, whenever you give the remote connection switch -c the value "MY_CLUSTER", TEES will read the remote connection parameters from the local settings file.
 
 # Stepwise processing and templates
+
+Training TEES is a long process, for example training the GE model takes around 3 hours, even if a cluster is used to speed up SVM training. Occasionally something can go wrong, especially when developing a new extension. If the training process crashes, all is not lost, as train.py allows you to continue training from a close by position in the process. This is made possible with the --step switch, which defines a _major_ and _minor_ step. For train.py, the major steps are "TRAIN", "DEVEL", "EMPTY" and "TEST" where "TRAIN" is the actual training process, "DEVEL" and "EMPTY" are classification of the development corpus with the newly trained devel-model, and "TEST" is the classification of the test corpus with the newly trained test-model. The minor step defines the processing step within the Detector-object. For example, if you want to restart the same training process mentioned earlier from the parameter grid search, add the --step switch to the call with a major=minor step pair:
+
+`python train.py -t GE -u -m -o OUTDIR -c REMOTE --step TRAIN=GRID`
+
+TEES writes in the log file the step it is currently entering or exiting, such as:
+
+`=== ENTER STEP EventDetector:TRAIN:EXAMPLES ===`
+
+or 
+
+`=== EXIT STEP EXAMPLES time: 0:04:53.251005 ===`
+
+Both of the above log messages refer to the "EXAMPLES" minor step. To restart training from this step, use the --step parameter with the value "TRAIN=EXAMPLES". After a crash, looking at the log file tells what was the step where the error happened, and that's where processing can be continued after the error is fixed.
+
+## Templates
+
+In addition to continuing a previously stopped training process, sometimes it is useful to create a new copy of the training directory. For example, you might have a succesfull GE model trained, and you want to preserve the output directory as a template, so that you can later make a modification to code affecting a later stage of the process, and then jump immediately to that point when re-training. This can be done with the --copyFrom switch. For example, if we wanted to rerun the earlier GE training process, using data from the first process, but starting only at the grid search, we could use the command:
+
+`python train.py -t GE -u -m -o NEW_OUTDIR -c REMOTE --step TRAIN=GRID --copyFrom OLD_OUTDIR`
