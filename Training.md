@@ -1,4 +1,4 @@
-Training TEES is done with the program _train.py_, and produces a model file which can be used with _classify.py_ to predict events/relations. Training TEES requires a corpus, divided into a training (train), parameter optimization (devel) and performance testing (test) set. The simplest way to train TEES is to use one of the included corpora. For example, if we wanted to train a model for the GE corpus, we could do it with the following command:
+Training TEES is done with the program _train.py_ which produces a model file that can be used with _classify.py_ to predict events/relations. Training TEES requires a corpus, divided into a training (train), parameter optimization (devel) and performance testing (test) set. The simplest way to train TEES is to use one of the included corpora. For example, if we wanted to train a model for the GE corpus, we could do it with the following command:
 
 `python train.py -t GE -u -m -o OUTDIR -c REMOTE`
 
