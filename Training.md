@@ -32,7 +32,7 @@ A remote connection like this is quite a lot to type every time you run train.py
 
 Now, whenever you give the remote connection switch -c the value "MY_CLUSTER", TEES will read the remote connection parameters from the local settings file.
 
-# Stepwise processing and templates
+# Stepwise processing
 
 Training TEES is a long process, for example training the GE model takes around 3 hours, even if a cluster is used to speed up SVM training. Occasionally something can go wrong, especially when developing a new extension. If the training process crashes, all is not lost, as train.py allows you to continue training from a close by position in the process. This is made possible with the --step switch, which defines a _major_ and _minor_ step. For train.py, the major steps are "TRAIN", "DEVEL", "EMPTY" and "TEST" where "TRAIN" is the actual training process, "DEVEL" and "EMPTY" are classification of the development corpus with the newly trained devel-model, and "TEST" is the classification of the test corpus with the newly trained test-model. The minor step defines the processing step within the Detector-object. For example, if you want to restart the same training process mentioned earlier from the parameter grid search, add the --step switch to the call with a major=minor step pair:
 
