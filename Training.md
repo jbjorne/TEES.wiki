@@ -6,7 +6,7 @@ In the command, the -t (task) switch defines the GE corpus. Using the task switc
 
 Two things you need to decide when training, is whether you want the system to be trained for unmerging (-u) and modifier detection (-m). These are relevant only if you are using an event detector, the default, as opposed to a relation detector. The unmerging switch (-u) needs to be used whenever your corpus has events that have a trigger word (as opposed to simple pairwise relations). The modifier switch (-m) means the model will be trained to detect _speculation_ and _negation_, provided these attributes are annotated for your training events.
 
-You always need to define an outdir parameter (-o). This is the directory that train.py will use for its intermediate files, and here you can also find the "log.txt" which records the whole training process. If the model file switches (--develModel and --testModel) are undefined, they will also appear in the output directory.
+You always need to define an outdir parameter (-o). This is the directory that train.py will use for its intermediate files, and here you can also find the "log.txt" which records the whole training process. If the model file switches (--develModel and --testModel) are undefined, they will also appear in the output directory. If used, these switches should define the absolute path to the models to be created. If a ".zip" suffix in the model name, the model will be a compressed archive, otherwise it will be a directory.
 
 Finally, the remove connection switch (-c) allows you to send the time-consuming SVM parameter optimization search to your cluster, enabling fast parallel processing. Remote connections are introduced in the following section.
 
