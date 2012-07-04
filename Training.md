@@ -10,4 +10,24 @@ You always need to define an outdir parameter (-o). This is the directory that t
 
 Finally, the remove connection switch (-c) allows you to send the time-consuming SVM parameter optimization search to your cluster, enabling fast parallel processing. Remote connections are introduced in the following section.
 
+# Remote Connections
+
+If the remote connection is not set when training, all the SVM models are trained on the local machine, which can be a very time consuming process. If you have access to a cluster computer, using a remote connection can save a lot of time.
+
+If you are running train.py within the cluster environment, all you need to do to use parallel processing, is to define your job scheduler type with the -c switch. Supported values are "SLURM", "PBS" and "LSF", referring to those job scheduling systems.
+
+Occasionally you might want to run the actual training process on your local computer, but still use the cluster for fast parallel training of the SVMs. This can be useful for example if your cluster environment doesn't support Python, meaning you can't run most of TEES there. To make such a remote connection, you have to define a remote connection. For example, you might give the train.py the following -c (connection) parameter:
+
+`-c type=SLURM:account=me@my.cluster:workdir=/workdir/me:settings=/home/me/TEESLocalSettings.py`
+
+Here, as previously, the connection type "SLURM" is used. In addition, the address of the remote machine is defined with the "account" parameter. Passwordless SSH login (with keys) must be enabled for TEES to be able to use a remote connection. The "workdir" parameter defines the remote working directory, where TEES will mirror your local training output directory for the relevant files. 
+
+Finally, the _TEES settings file_, which defines the SVM-executable locations etc, must be defined in the remote connection, as the "settings" parameter. You have probably defined your local settings file with TEES_SETTINGS on your local computer, but this is a different file, the one for your remote cluster machine.
+
+A remote connection like this is quite a lot to type every time you run train.py, so you can save it into your local _TEES settings file_. Just define a new variable, e.g.:
+
+`MY_CLUSTER = "SLURM:account=me@my.cluster:workdir=/workdir/me:settings=/home/me/TEESLocalSettings.py"`
+
+Now, whenever you give the remote connection switch -c the value "MY_CLUSTER", TEES will read the remote connection parameters from the local settings file.
+
 # Stepwise processing and templates
