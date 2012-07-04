@@ -28,7 +28,7 @@ Finally, the _TEES settings file_, which defines the SVM-executable locations et
 
 A remote connection like this is quite a lot to type every time you run train.py, so you can save it into your local _TEES settings file_. Just define a new variable, e.g.:
 
-`MY_CLUSTER = "SLURM:account=me@my.cluster:workdir=/workdir/me:settings=/home/me/TEESLocalSettings.py"`
+`MY_CLUSTER = "type=SLURM:account=me@my.cluster:workdir=/workdir/me:settings=/home/me/TEESLocalSettings.py"`
 
 Now, whenever you give the remote connection switch -c the value "MY_CLUSTER", TEES will read the remote connection parameters from the local settings file.
 
