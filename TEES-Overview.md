@@ -30,3 +30,13 @@ The following table lists the models provided with TEES 2.0. They can be used wi
 ** Most BioNLP'11 hidden test set online evaluation services are currently down for server relocation, so test model performance cannot be measured
 
 *** GENIA results are _Approximate Span/Approximate Recursive_ criterion F-scores for tasks 1/2/3. The task 2 _Approximate Span/Approximate Recursive_ F-score, used in the Shared Task, is not provided by the current online evaluation system and is thus unavailable for the test set.
+
+# Log Files
+
+Most TEES programs save all on-screen output into a log file, to help keep a record of experiments done. These log files are usually named as "*log.txt". When a log file already exists, the default behaviour of TEES is to append to it, so when re-running an experiment, the latest record is at the end of the file. 
+
+TEES logging is based on the StreamModifier class, which wraps Python's stdout and stderr streams. This allows saving also the output of external programs run as subprocesses. The most important TEES programs that write logs are train and classify. Logging can be turned off by passing None as the log-argument of these programs/functions and more detailed control of logging is available via the functions in the Utils.Stream module. 
+
+# Parameter Strings
+
+Many TEES components, 
