@@ -37,6 +37,12 @@ Most TEES programs save all on-screen output into a log file, to help keep a rec
 
 TEES logging is based on the StreamModifier class, which wraps Python's stdout and stderr streams. This allows saving also the output of external programs run as subprocesses. The most important TEES programs that write logs are train and classify. Logging can be turned off by passing None as the log-argument of these programs/functions and more detailed control of logging is available via the functions in the Utils.Stream module. 
 
-# Parameter Strings
+# Parameter Sets
 
-Many TEES components, 
+Many TEES components, such as the ExampleBuilder classes, have a great number of parameters that define their behaviour. In order to keep the number of method and command line arguments manageable, as well as provide consistent parameter validation, these components take some arguments as _parameter sets_. These parameter sets are processed with the Utils.Parameters module, and can be passed as parameter/value dictionaries or strings. When giving parameters as strings (such as when using the command line interface) the following format is used:
+
+`parameter1:parameter2=value:parameter4=value1,value2:parameter5`
+
+Parameters are separated by colon signs ":", if a parameter has a value, it is defined with an equal sign "=" and multiple values are separated with a comma ",". For some cases, if only a single parameter is defined, the parameter name can be omitted, and only a value or list of values given.
+
+For example, for classifier parameters given to _train.py_, `value` and `value1,value2` are equal to `c=value` and `c=value1,value2`.
