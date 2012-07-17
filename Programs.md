@@ -14,9 +14,7 @@ Many TEES modules can be used as independent programs. In addition to the main p
 | SVMMultiClassModelUtils.py | Classifiers | Joachims SVM Multiclass model file processing |
 | BANNER.py | Tools | BANNER named entity recognizer wrapper |
 | BLLIPParser.py | Tools | BLLIP parser wrapper |
-| GeniaEventsToSharedTask.py | Tools |  |
 | GeniaSentenceSplitter.py | Tools | GENIA Sentence Splitter wrapper |
-| GeniaTagger.py | Tools |  |
 | SentenceSplitter.py | Tools | For inserting an existing sentence splitting |
 | StanfordParser.py | Tools | Stanford Parser dependency converter wrapper |
 | Preprocessor.py | Detectors | A tool chain for making interaction XML, sentence splitting, NER and parsing |
