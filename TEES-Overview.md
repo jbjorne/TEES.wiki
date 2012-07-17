@@ -13,7 +13,7 @@ TEES has no intrinsic concept of an event. A relation is a single interaction ed
 
 # Interaction XML
 
-Interaction XML is the file format TEES uses for event and relation extraction. In a sense, interaction XML is the interface of TEES, as all TEES components read and write it. Customizable processing pipelines can thus be made from components that are linked by only a shared file format, and TEES can be linked to larger NLP pipelines by converting to and from this interaction XML representation. Below is an example of an interaction XML file, containing one document from the BioNLP'11 GENIA development set.
+Interaction XML is the file format TEES uses for event and relation extraction. In a sense, interaction XML is the interface of TEES, as all TEES components read and write it. Customized processing pipelines can thus be made from components that are linked by only a shared file format, and TEES can be linked to larger NLP pipelines by converting to and from this interaction XML representation. Below is an example of an interaction XML file, containing one document from the BioNLP'11 GENIA development set.
 
 ```xml
 <corpus source="GE">
