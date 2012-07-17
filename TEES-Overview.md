@@ -6,9 +6,31 @@ Figure 1. TEES event extraction proceeds in a pipeline of external components an
 
 The central concept in how TEES does event and relation extraction is a graph representation for both syntactic and semantic information. The parse tree is graph where the _tokens_ are nodes and _dependencies_ are edges. Events or relations form a graph where named entities and event triggers are _entity_ nodes and relations and event arguments are _interaction_ edges.
 
-TEES has no intrinsic concept of an event. A relation is a single interaction edge linking between two word nodes. An event is simply the word node denoting the trigger word and the set of its outgoing interaction edges. With this approach, both relation and event extraction, including all the varied BioNLP Shared Task domains, can be represented with a simple graph of word nodes and interaction edges. This annotation, as well as parses and other data, are stored in the interaction XML format.
+TEES has no intrinsic concept of an event. A relation is a single interaction edge between two entity nodes. An event is simply the entity node denoting the trigger word and the set of its outgoing interaction edges. With this approach, both relation and event extraction, including all the varied BioNLP Shared Task domains, can be represented with a simple graph of word nodes and interaction edges. This annotation, as well as parses and other data, are stored in the interaction XML format.
 
 # Interaction XML
+
+```xml
+<corpus source="GENIA">
+  <document id="GENIA.d0">
+    <sentence charOffset="0-168" id="GENIA.d0.s0" origId="10089566.s0" text="Involvement of adenylate cyclase and p70(S6)-kinase activation in IL-10 up-regulation in human monocytes by gp41 envelope protein of human immunodeficiency virus type 1.">
+      <entity charOffset="37-50" headOffset="37-39" id="GENIA.d0.s0.e0" isName="True" negation="False" origId="10089566.T1" speculation="False" text="p70(S6)-kinase" type="Protein" />
+      <interaction directed="True" e1="GENIA.d0.s0.e1" e2="GENIA.d0.s0.e4" id="GENIA.d0.s0.i0" origId="10089566.E1.0" type="Theme" />
+      <sentenceanalyses>
+        <tokenizations>
+          <tokenization tokenizer="McClosky">
+            <token POS="NN" charOffset="0-10" id="clt_1" text="Involvement" />
+ 	</tokenizations>
+        <parses>
+          <parse parser="McClosky" tokenizer="McClosky">
+            <dependency id="clp_1" t1="clt_4" t2="clt_3" type="nn" />
+	  </parse>
+	</parses>
+      </sentenceanalyses>
+    </sentence>
+  </document>
+</corpus>
+```
 
 # Training, Classification and Models
 
