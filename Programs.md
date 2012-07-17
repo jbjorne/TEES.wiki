@@ -1,37 +1,37 @@
 | Program | Location | Description |
 |:-----------|:-----------|:-----------|
-|  | batch.py | Batch process a tree of input files |
-|  | classify.py | Predict events/relations |
-|  | configure.py | Configure TEES |
-|  | train.py | Train a new event/relation extraction model |
-| ExampleBuilders | ExampleBuilder.py | Build machine learning examples from interaction XML |
-| Evaluators | BioNLP11GeniaTools.py | Evaluate BioNLP Shared Task predictions |
-| Evaluators | Evaluator.py | Calculate f-score and other statistics |
-| ExampleWriters | BioTextExampleWriter.py | Write predicted examples to interaction XML |
-| Classifiers | SVMMultiClassClassifier.py | Joachims SVM Multiclass classifier wrapper |
-| Classifiers | SVMMultiClassModelUtils.py | Joachims SVM Multiclass model file processing |
-| Tools | BANNER.py | BANNER named entity recognizer wrapper |
-| Tools | BLLIPParser.py | BLLIP parser wrapper |
-| Tools | GeniaEventsToSharedTask.py |  |
-| Tools | GeniaSentenceSplitter.py | GENIA Sentence Splitter wrapper |
-| Tools | GeniaTagger.py |  |
-| Tools | SentenceSplitter.py | For inserting an existing sentence splitting |
-| Tools | StanfordParser.py | Stanford Parser dependency converter wrapper |
-| Detectors | Preprocessor.py | A tool chain for making interaction XML, sentence splitting, NER and parsing |
-| Utils | CompareExamples.py | Analyze SVM example files |
-| Utils | CompareFeatures.py | Analyze SVM example files |
-| Utils | DetectHeads.py | Recalculate head token offsets |
-| Utils | FindHeads.py | Recalculate head token offsets |
-| Utils | Release.py | Make TEES release files |
-| Utils/STFormat | Analyze.py | ST format statistics |
-| Utils/STFormat | Compare.py | Compare event distribution |
-| Utils/STFormat | ConvertXML.py | Conversion between BioNLP ST format and Interaction XML |
-| Utils/STFormat | Equiv.py | Resolve annotated equivalences |
-| Utils/STFormat | RoundTrip.py | Convert ST format to interaction XML and back |
-| Utils/STFormat | STTools.py | ST format input and output |
-| Utils/STFormat | Scores.py | Analyze confidence scores |
-| Utils/STFormat | Validate.py | Validate BioNLP'11 event constraints |
-| Utils/Convert | DDITools.py | Tools for the DDI'11 Shared Task |
-| Utils/Convert | SubtiWiki.py | Extract information from SubtiWiki for the BioNLP'11 REN task |
-| Utils/Convert | convertBioNLP.py | BioNLP'11 Shared Task corpus conversion |
-| Utils/Convert | convertDDI.py | DDI'11 Shared Task corpus conversion |
+| batch.py |  | Batch process a tree of input files |
+| classify.py |  | Predict events/relations |
+| configure.py |  | Configure TEES |
+| train.py |  | Train a new event/relation extraction model |
+| ExampleBuilder.py | ExampleBuilders | Build machine learning examples from interaction XML |
+| BioNLP11GeniaTools.py | Evaluators | Evaluate BioNLP Shared Task predictions |
+| Evaluator.py | Evaluators | Calculate f-score and other statistics |
+| BioTextExampleWriter.py | ExampleWriters | Write predicted examples to interaction XML |
+| SVMMultiClassClassifier.py | Classifiers | Joachims SVM Multiclass classifier wrapper |
+| SVMMultiClassModelUtils.py | Classifiers | Joachims SVM Multiclass model file processing |
+| BANNER.py | Tools | BANNER named entity recognizer wrapper |
+| BLLIPParser.py | Tools | BLLIP parser wrapper |
+| GeniaEventsToSharedTask.py | Tools |  |
+| GeniaSentenceSplitter.py | Tools | GENIA Sentence Splitter wrapper |
+| GeniaTagger.py | Tools |  |
+| SentenceSplitter.py | Tools | For inserting an existing sentence splitting |
+| StanfordParser.py | Tools | Stanford Parser dependency converter wrapper |
+| Preprocessor.py | Detectors | A tool chain for making interaction XML, sentence splitting, NER and parsing |
+| CompareExamples.py | Utils | Analyze SVM example files |
+| CompareFeatures.py | Utils | Analyze SVM example files |
+| DetectHeads.py | Utils | Recalculate head token offsets |
+| FindHeads.py | Utils | Recalculate head token offsets |
+| Release.py | Utils | Make TEES release files |
+| Analyze.py | Utils/STFormat | ST format statistics |
+| Compare.py | Utils/STFormat | Compare event distribution |
+| ConvertXML.py | Utils/STFormat | Conversion between BioNLP ST format and Interaction XML |
+| Equiv.py | Utils/STFormat | Resolve annotated equivalences |
+| RoundTrip.py | Utils/STFormat | Convert ST format to interaction XML and back |
+| STTools.py | Utils/STFormat | ST format input and output |
+| Scores.py | Utils/STFormat | Analyze confidence scores |
+| Validate.py | Utils/STFormat | Validate BioNLP'11 event constraints |
+| DDITools.py | Utils/Convert | Tools for the DDI'11 Shared Task |
+| SubtiWiki.py | Utils/Convert | Extract information from SubtiWiki for the BioNLP'11 REN task |
+| convertBioNLP.py | Utils/Convert | BioNLP'11 Shared Task corpus conversion |
+| convertDDI.py | Utils/Convert | DDI'11 Shared Task corpus conversion |
