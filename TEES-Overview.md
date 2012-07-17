@@ -49,6 +49,7 @@ Interaction XML is the file format TEES uses for event and relation extraction. 
   </document>
 </corpus>
 ```
+The root node of each interaction XML file is a corpus element. A corpus consists of documents, which can represent spans of text such as abstracts. Interactions can exist between words in a document, but cannot cross document boundaries. The text of the document is divided into a number of sentence, which contain the entities and interactions that make up relations or events. Each sentence can contain an analyses-element which stores supporting information for event/relation extraction, such as automatically generated parses. Most elements have an id-attribute which should be unique for that element within its scope. TEES generates nested hierarchical ids which allow e.g. grepping of the XML document for specific items of interest. For users already familiar with interaction XML, the main change in TEES 2.0 is that for character offsets the end of the span being the index immediately after the span, a common convention in programming languages such as Python and Java (in earlier version of TEES the end of the span was the index of the last character in the span).
 
 # Training, Classification and Models
 
