@@ -1,20 +1,20 @@
 Many TEES modules can be used as independent programs. In addition to the main programs classify, train, batch and configure, the most important ones are the external tool wrappers, which allow running these tools on any interaction XML file. This page lists the TEES files that can be run as independent programs. Additionally, there is a number of small interaction XML processing utilities in the subdirectory Utils/InteractionXML.
 
 ## Main Programs
-| Program | Location | Description |
+| Program | Description |
 |:-----------|:-----------|:-----------|
-| batch.py |  | Batch process a tree of input files |
-| classify.py |  | Predict events/relations |
-| configure.py |  | Configure TEES |
-| train.py |  | Train a new event/relation extraction model |
+| batch.py | Batch process a tree of input files |
+| classify.py | Predict events/relations |
+| configure.py | Configure TEES |
+| train.py | Train a new event/relation extraction model |
 
 ## Tool Wrappers
 | Program | Location | Description |
 |:-----------|:-----------|:-----------|
+| Preprocessor.py | Detectors | A tool chain for making interaction XML, sentence splitting, NER and parsing |
 | BANNER.py | Tools | BANNER named entity recognizer wrapper |
 | BLLIPParser.py | Tools | BLLIP parser wrapper |
 | GeniaSentenceSplitter.py | Tools | GENIA Sentence Splitter wrapper |
-| Preprocessor.py | Detectors | A tool chain for making interaction XML, sentence splitting, NER and parsing |
 | SentenceSplitter.py | Tools | For inserting an existing sentence splitting |
 | StanfordParser.py | Tools | Stanford Parser dependency converter wrapper |
 
