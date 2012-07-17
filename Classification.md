@@ -58,9 +58,9 @@ The batch program has a _command_ argument which is the template for the program
 
 The files input1-3 are archives containing a number of documents stored in ASCII txt-files inside the archive. To predict GE-type events for the input files, the following command could be used:
 
-`python batch.py -i /dir1 -r '.*input[1-3]*.tar.gz$' -n SLURM -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a -m GE" --limit 100`
+`python batch.py -i /dir1 -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a -m GE"`
 
-With this command, _batch.py_ walks through the directory dir1 and its subdirectories, and processes as input files all files and subdirectories matching the regular expression "-r". The cluster environment is using the SLURM job scheduler, and _batch.py_ is told to use it with the connection argument "-n" (other supported job managers are "PBS", "LSF" and "Unix", for clusters with no specialized job scheduler).
+With this command, _batch.py_ walks through the directory dir1 and its subdirectories, and processes as input files all files and subdirectories matching the regular expression "-r". The cluster environment is using the SLURM job scheduler, and _batch.py_ is told to use it with the connection argument "-n" (other supported job managers are "PBS", "LSF" and "Unix", for clusters with no specialized job scheduler). The limit argument defines the maximum number of jobs that can run in parallel. When this limit is reached, _batch.py_ waits until a job has finished before submitting the next one.
 
 After the input and job scheduling arguments are defined, the actual command is defined in the command argument "-c". This command will be run in a shell, at the directory where the input file is. For this reason, it is very important to use absolute paths, for example the _classify.py_ program is defined with a full path. The input file marker %i is used for both the _classify.py_ input file and its output file stem, leading to _classify.py_ output files appearing alongside the input files in the same directory. The command template supports the following markers, which will be replaced by values relevant for the current input file batch.py is processing:
 
@@ -72,6 +72,8 @@ After the input and job scheduling arguments are defined, the actual command is 
 | %j | A job tag, if defined in batch.py |
 | %o | The current output directory, if defined in batch.py |
 
+## Using a different output directory with batch processing
+
 The batch processing program can also be given an optional output argument. If the output argument is defined, the %o marker will refer to an output directory corresponding to the input directory. For example, if in the preceding example the -o switch of _batch.py_ was used to define an output directory /outdir, the output files would appear in a replicate directory structure.
 
 * dir1 --------------------------------- outdir
@@ -80,3 +82,9 @@ The batch processing program can also be given an optional output argument. If t
   * dir2 --------------------------------- dir2
     * input2.tar.gz ------------------------ input2.tar.gz-OUTPUTFILE
     * input3.tar.gz ------------------------ input2.tar.gz-OUTPUTFILE
+
+In this case, the batch processing command would be of the form:
+
+`python batch.py -i /dir1 -o /outdir -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %o/%b -m GE"`
+
+When using a separate output directory, _classify.py_ is given an output argument of "%o/%b" which gets expanded to the current output directory plus the input file name, leading to the mirrored directory structure shown above.
