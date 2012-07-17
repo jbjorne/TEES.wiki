@@ -1,3 +1,5 @@
+Many TEES modules can be used as independent programs. In addition to the main programs classify, train, batch and configure, the most important ones are the external tool wrappers, which allow running these tools on any interaction XML file. This page lists the TEES files that can be run as independent programs. Additionally, there is a number of small interaction XML processing utilities in the subdirectory Utils/InteractionXML.
+
 | Program | Location | Description |
 |:-----------|:-----------|:-----------|
 | batch.py |  | Batch process a tree of input files |
