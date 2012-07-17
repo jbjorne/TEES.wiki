@@ -2,7 +2,7 @@ Many TEES modules can be used as independent programs. In addition to the main p
 
 ## Main Programs
 | Program | Description |
-|:-----------|:-----------|:-----------|
+|:-----------|:-----------|
 | batch.py | Batch process a tree of input files |
 | classify.py | Predict events/relations |
 | configure.py | Configure TEES |
@@ -21,26 +21,26 @@ Many TEES modules can be used as independent programs. In addition to the main p
 ## Other Programs
 | Program | Location | Description |
 |:-----------|:-----------|:-----------|
-| Analyze.py | Utils/STFormat | ST format statistics |
-| BioNLP11GeniaTools.py | Evaluators | Evaluate BioNLP Shared Task predictions |
-| BioTextExampleWriter.py | ExampleWriters | Write predicted examples to interaction XML |
-| Compare.py | Utils/STFormat | Compare event distribution |
-| CompareExamples.py | Utils | Analyze SVM example files |
-| CompareFeatures.py | Utils | Analyze SVM example files |
-| ConvertXML.py | Utils/STFormat | Conversion between BioNLP ST format and Interaction XML |
-| DDITools.py | Utils/Convert | Tools for the DDI'11 Shared Task |
-| DetectHeads.py | Utils | Recalculate head token offsets |
-| Equiv.py | Utils/STFormat | Resolve annotated equivalences |
-| Evaluator.py | Evaluators | Calculate f-score and other statistics |
-| ExampleBuilder.py | ExampleBuilders | Build machine learning examples from interaction XML |
-| FindHeads.py | Utils | Recalculate head token offsets |
-| Release.py | Utils | Make TEES release files |
-| RoundTrip.py | Utils/STFormat | Convert ST format to interaction XML and back |
-| STTools.py | Utils/STFormat | ST format input and output |
 | SVMMultiClassClassifier.py | Classifiers | Joachims SVM Multiclass classifier wrapper |
 | SVMMultiClassModelUtils.py | Classifiers | Joachims SVM Multiclass model file processing |
-| Scores.py | Utils/STFormat | Analyze confidence scores |
+| BioNLP11GeniaTools.py | Evaluators | Evaluate BioNLP Shared Task predictions |
+| Evaluator.py | Evaluators | Calculate f-score and other statistics |
+| ExampleBuilder.py | ExampleBuilders | Build machine learning examples from interaction XML |
+| BioTextExampleWriter.py | ExampleWriters | Write predicted examples to interaction XML |
+| CompareExamples.py | Utils | Analyze SVM example files |
+| CompareFeatures.py | Utils | Analyze SVM example files |
+| DetectHeads.py | Utils | Recalculate head token offsets |
+| FindHeads.py | Utils | Recalculate head token offsets |
+| Release.py | Utils | Make TEES release files |
+| DDITools.py | Utils/Convert | Tools for the DDI'11 Shared Task |
 | SubtiWiki.py | Utils/Convert | Extract information from SubtiWiki for the BioNLP'11 REN task |
-| Validate.py | Utils/STFormat | Validate BioNLP'11 event constraints |
 | convertBioNLP.py | Utils/Convert | BioNLP'11 Shared Task corpus conversion |
 | convertDDI.py | Utils/Convert | DDI'11 Shared Task corpus conversion |
+| Analyze.py | Utils/STFormat | ST format statistics |
+| Compare.py | Utils/STFormat | Compare event distribution |
+| ConvertXML.py | Utils/STFormat | Conversion between BioNLP ST format and Interaction XML |
+| Equiv.py | Utils/STFormat | Resolve annotated equivalences |
+| RoundTrip.py | Utils/STFormat | Convert ST format to interaction XML and back |
+| STTools.py | Utils/STFormat | ST format input and output |
+| Scores.py | Utils/STFormat | Analyze confidence scores |
+| Validate.py | Utils/STFormat | Validate BioNLP'11 event constraints |
