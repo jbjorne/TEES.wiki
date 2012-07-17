@@ -7,3 +7,6 @@ This wiki is the main center for documentation on the Turku Event Extraction Sys
 1. [Introduction to Event Extraction](https://github.com/jbjorne/TEES/wiki/Introduction)
 1. [TEES Overview](https://github.com/jbjorne/TEES/wiki/TEES-Overview)
 1. [Training, Remote Connections and Process Control](https://github.com/jbjorne/TEES/wiki/Training)
+
+# Appendices
+1. [List of TEES programs](https://github.com/jbjorne/TEES/wiki/Programs)
