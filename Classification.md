@@ -88,3 +88,5 @@ In this case, the batch processing command would be of the form:
 `python batch.py -i /dir1 -o /outdir -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %o/%b -m GE"`
 
 When using a separate output directory, _classify.py_ is given an output argument of "%o/%b" which gets expanded to the current output directory plus the input file name, leading to the mirrored directory structure shown above.
+
+## Using multiple models
