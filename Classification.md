@@ -42,3 +42,41 @@ The following table lists the models provided with TEES 2.0. They can be used wi
 (c) In the DDI and BI tasks named entities given in the shared task included entity types other than "Protein" that cannot be detected with BANNER. For these tasks there are included experimental DDI-FULL and BI-FULL models which enable DDI and BI relations to be extracted from unannotated text.
 
 # Batch Processing
+
+TEES can be used to process large amounts of data and has been successfully used to extract events for GE, EPI and REL tasks from all PubMed abstracts and all PMC full text articles. The resulting event dataset can be used through the [EVEX database](http://www.evexdb.org/). TEES 2.0 includes the batch system used for this large scale text mining, enabling the same approach to be used by other researchers.
+
+The batch processing tool _batch.py_ is a simple program that walks a tree of input files and launches processes for those matching defined criteria. It is not specifically tied to any TEES program, but will most commonly be used with _classify.py_ for large scale text mining. In such work, it is recommended to divide the input data into small, manageable batches (e.g. the size of a BioNLP'11 training set would be good for many systems) and then parallelize the processing in a cluster environment. After such input tree is constructed, _batch.py_ can automated the rest of the processing.
+
+The batch program has a _command_ argument which is the template for the program to be run for a matching input file. For example, we could have the following file tree which needs to be processed with TEES.
+
+* dir1
+  * input1.tar.gz
+  * otherfile.txt
+  * dir2
+    * input2.tar.gz
+    * input3.tar.gz
+
+The files input1-3 are archives containing a number of documents stored in ASCII txt-files inside the archive. To predict GE-type events for the input files, the following command could be used:
+
+`python batch.py -i /dir1 -r '.*input[1-3]*.tar.gz$' -n SLURM -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a -m GE" --limit 100`
+
+With this command, _batch.py_ walks through the directory dir1 and its subdirectories, and processes as input files all files and subdirectories matching the regular expression "-r". The cluster environment is using the SLURM job scheduler, and _batch.py_ is told to use it with the connection argument "-n" (other supported job managers are "PBS", "LSF" and "Unix", for clusters with no specialized job scheduler).
+
+After the input and job scheduling arguments are defined, the actual command is defined in the command argument "-c". This command will be run in a shell, at the directory where the input file is. For this reason, it is very important to use absolute paths, for example the _classify.py_ program is defined with a full path. The input file marker %i is used for both the _classify.py_ input file and its output file stem, leading to _classify.py_ output files appearing alongside the input files in the same directory. The command template supports the following markers, which will be replaced by values relevant for the current input file batch.py is processing:
+
+| Marker | Description |
+|:-----------|:-----------|
+| %i | The current input file relative to the batch.py input directory |
+| %a | An absolute path to the current input file |
+| %b | The filename of the current input file |
+| %j | A job tag, if defined in batch.py |
+| %o | The current output directory, if defined in batch.py |
+
+The batch processing program can also be given an optional output argument. If the output argument is defined, the %o marker will refer to an output directory corresponding to the input directory. For example, if in the preceding example the -o switch of _batch.py_ was used to define an output directory /outdir, the output files would appear in a replicate directory structure.
+
+* dir1 --------------------------------- outdir
+  * input1.tar.gz ------------------------ input1.tar.gz-OUTPUTFILE
+  * otherfile.txt ------------------------ (skipped by regex)
+  * dir2 --------------------------------- dir2
+    * input2.tar.gz ------------------------ input2.tar.gz-OUTPUTFILE
+    * input3.tar.gz ------------------------ input2.tar.gz-OUTPUTFILE
