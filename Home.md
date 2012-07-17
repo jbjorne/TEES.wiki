@@ -5,6 +5,7 @@ This wiki is the main center for documentation on the Turku Event Extraction Sys
 # Documentation
 1. [Quick Start](https://github.com/jbjorne/TEES/wiki/QuickStart)
 1. [TEES Overview](https://github.com/jbjorne/TEES/wiki/TEES-Overview)
+1. [Classifying and Batch Processing](https://github.com/jbjorne/TEES/wiki/Classifying)
 1. [Training, Remote Connections and Process Control](https://github.com/jbjorne/TEES/wiki/Training)
 
 ## Appendices
