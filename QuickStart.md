@@ -24,4 +24,4 @@ https://github.com/jbjorne/TEES/wiki
 
 TEES also has a number of modules that can be used as standalone executables,
 including the wrappers for external tools such as parsers. A list of these
-executables can be found at https://github.com/jbjorne/TEES/wiki/Executables
+executables can be found at https://github.com/jbjorne/TEES/wiki/Programs.
