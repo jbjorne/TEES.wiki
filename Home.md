@@ -7,7 +7,7 @@ This wiki is the main center for documentation on the Turku Event Extraction Sys
 1. [TEES Overview](https://github.com/jbjorne/TEES/wiki/TEES-Overview)
 1. [Classifying and Batch Processing](https://github.com/jbjorne/TEES/wiki/Classifying)
 1. [Training, Remote Connections and Process Control](https://github.com/jbjorne/TEES/wiki/Training)
-1. [Extending TEES](https://github.com/jbjorne/TEES/wiki/Extending)
+1. [Extending TEES](https://github.com/jbjorne/TEES/wiki/Extending-TEES)
 
 ## Appendices
 1. [List of TEES programs](https://github.com/jbjorne/TEES/wiki/Programs)
