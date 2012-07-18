@@ -67,7 +67,7 @@ The model file is simply a zip-archive (or uncompressed directory), containing a
 
 TEES provides precomputed models for all the BioNLP'11, BioNLP'09 and DDI Shared Task corpora. These models come in pairs, with a _devel_ model using the training set for learning and the devel set for parameter optimization, and a _test_ model, using both training and devel sets for learning and the parameters from the _devel_ model. A _devel_ model is used when adapting TEES for a new task, with the _test_ model left for determining the final performance of the system on a usually hidden test set. When TEES is used for text mining, the _test_ model should be used, as it has been trained on a larger set of data.
 
-[[corpus.png|align=center|width=700px]]
+[[corpus.png|align=center]]
 
 # Log Files
 
