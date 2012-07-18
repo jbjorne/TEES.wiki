@@ -85,7 +85,7 @@ TEES logging is based on the StreamModifier class, which wraps Python's stdout a
 
 # Parameter Sets
 
-Many TEES components, such as the ExampleBuilder classes, have a great number of parameters that define their behaviour. In order to keep the number of method and command line arguments manageable, as well as provide consistent parameter validation, these components take some arguments as _parameter sets_. These parameter sets are processed with the Utils.Parameters module, and can be passed as parameter/value dictionaries or strings. When giving parameters as strings (such as when using the command line interface) the following format is used:
+Many TEES components, such as the ExampleBuilder classes, have a great number of parameters that define their behaviour. In order to keep the number of method and command line arguments manageable, as well as provide consistent parameter validation, these components take some arguments as _parameter sets_. These parameter sets are processed with the [Parameters](http://jbjorne.github.com/TEES/apidoc/TEES.Utils.Parameters-module.html) module, and can be passed as parameter/value dictionaries or strings. When giving parameters as strings (such as when using the command line interface) the following format is used:
 
 `parameter1:parameter2=value:parameter4=value1,value2:parameter5`
 
