@@ -37,7 +37,7 @@ The external programs TEES uses are generally free for scientific use, provided 
 | [BANNER](http://banner.sourceforge.net/) | preprocessing | [Common Public License 1.0](http://www.opensource.org/licenses/cpl1.0.php) |
 | [BLLIP Parser and David McClosky's biomodel](http://bllip.cs.brown.edu/resources.shtml) | preprocessing | See [readme](https://github.com/BLLIP/bllip-parser) |
 | [Stanford Parser](http://nlp.stanford.edu/software/lex-parser.shtml) | preprocessing | [GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html) (v2 or later). Commercial licensing available |
-| [NLTK](http://nltk.org/) | Word-net for BB task | [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |
+| [NLTK](http://nltk.org/) | WordNet for BB task | [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |
 
 # Resources
 
