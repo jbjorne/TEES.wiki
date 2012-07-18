@@ -41,7 +41,7 @@ The external programs TEES uses are generally free for scientific use, provided 
 
 # Resources
 
-TEES uses for training datasets providing contextual information on the biological domain of the task. Some of these datasets, or resources derived from them, are downloaded and used as machine learning features for training certain models. If working on these tasks, more information about these resources can be found on their webpages.
+On some tasks TEES uses datasets providing contextual information on the biological domain as additional training data. Some of these datasets, or resources derived from them, are downloaded and used as machine learning features when training models for these tasks. If working on these tasks, more information about these resources can be found on their webpages.
 
 | Resource | TEES task | License |
 |:-----------|:-----------|:-----------|
