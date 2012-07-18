@@ -1,6 +1,10 @@
 To get started with TEES, download the [latest stable release](https://github.com/jbjorne/TEES/downloads) or the [current version](https://github.com/jbjorne/TEES) from the repository. After downloading, TEES can optionally be installed as a module using "setup.py", but this is not required, and the program can simply be used from the unpacked archive.
 
-However, before using TEES the external programs and datafiles need to be installed using _configure.py_, located in the package root directory. After TEES had been configured, you can predict events or relations for text with _classify.py_. Using the "-t" (task) switch, you can select one of the pre-computed models ([listed here](https://github.com/jbjorne/TEES/wiki/Classifying)). For example, to run TEES prediction for the BioNLP 2011 GENIA development corpus, use:
+However, before using TEES the external programs and datafiles need to be installed using the interactive configuration tool _configure.py_, located in the package root directory. 
+
+`python configure.py`
+
+After TEES had been configured, you can predict events or relations for text with _classify.py_. Using the "-t" (task) switch, you can select one of the pre-computed models ([listed here](https://github.com/jbjorne/TEES/wiki/Classifying)). For example, to run TEES prediction for the BioNLP 2011 GENIA development corpus, use:
 
 `python classify.py -t GE-devel -i GE-devel.xml -o OUTSTEM`
  
