@@ -44,7 +44,7 @@ The external programs TEES uses are generally free for scientific use, provided 
 TEES uses for training datasets providing contextual information on the biological domain of the task. Some of these datasets, or resources derived from them, are downloaded and used as machine learning features for training certain models. If working on these tasks, more information about these resources can be found on their webpages.
 
 | Resource | TEES task | License |
-|:-----------|:-----------|
+|:-----------|:-----------|:-----------|
 | [DrugBank XML](http://www.drugbank.ca/downloads/) | DDI | Non-commercial use only | 
 | [WordNet](http://wordnet.princeton.edu/wordnet/) | BB | [WordNet 3.0 license](http://wordnet.princeton.edu/wordnet/license/) |
 | [LPSN List of Prokaryotic names with Standing in Nomenclature](http://www.bacterio.cict.fr/) | BB | non-commercial use |
