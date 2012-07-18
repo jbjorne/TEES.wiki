@@ -1,6 +1,6 @@
 # Turku Event Extraction System
 
-This wiki is the main center for documentation on the Turku Event Extraction System (TEES). For the Python module interface, see the [API documentation](http://jbjorne.github.com/TEES/apidoc/TEES-module.html).
+This wiki is the main center for documentation on the Turku Event Extraction System (TEES), and contains the user guide and background information on the project. For the Python module interface, see the [API documentation](http://jbjorne.github.com/TEES/apidoc/TEES-module.html).
 
 # Documentation
 1. [Quick Start](https://github.com/jbjorne/TEES/wiki/QuickStart)
