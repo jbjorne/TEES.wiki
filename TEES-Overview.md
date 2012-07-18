@@ -2,9 +2,9 @@ Turku Event Extraction System (TEES) is a free and open source natural language 
 
 TEES has been evaluated in the following Shared Tasks and models for predicting their are provided with TEES, and can be used for text mining on any unannotated text.
 
- * BioNLP 2009 Shared Task (1st place)
- * BioNLP 2011 Shared Task (1st place in 4/8 tasks, only system to participate in all tasks)
- * DDI 2011 (Drug-drug interactions) Challenge (4th place, at 96% of the performance of the best system)
+ * [BioNLP 2009 Shared Task](http://www.nactem.ac.uk/tsujii/GENIA/SharedTask/) (1st place)
+ * [BioNLP 2011 Shared Task](https://sites.google.com/site/bionlpst/) (1st place in 4/8 tasks, only system to participate in all tasks)
+ * [DDI 2011 (Drug-drug interactions) Challenge](http://labda.inf.uc3m.es/DDIExtraction2011/) (4th place, at 96% of the performance of the best system)
 
 Biomedical event extraction  refers to the automatic detection of molecular interactions from research articles. Events can accurately represent complex statements, e.g. the sentence “Protein A causes protein B to bind protein C” produces the event CAUSE(A, BIND(B, C)). Such formal structures can be processed with computational methods, allowing large-scale analysis of the literature, as well as applications such as pathway construction.
 
