@@ -36,8 +36,8 @@ The external programs TEES uses are generally free for scientific use, provided 
 | [GENIA Sentence Splitter](http://www.nactem.ac.uk/y-matsu/geniass/) | preprocessing | Non-commercial use only |
 | [BANNER](http://banner.sourceforge.net/) | preprocessing | [Common Public License 1.0](http://www.opensource.org/licenses/cpl1.0.php) |
 | [BLLIP Parser and David McClosky's biomodel](http://bllip.cs.brown.edu/resources.shtml) | preprocessing | See [readme](https://github.com/BLLIP/bllip-parser) |
-| [Stanford Parser](http://nlp.stanford.edu/software/lex-parser.shtml) | | [GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html) (v2 or later). Commercial licensing available |
-| NLTK(http://nltk.org/) | Wordnet access for BB task | [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |
+| [Stanford Parser](http://nlp.stanford.edu/software/lex-parser.shtml) | preprocessing | [GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html) (v2 or later). Commercial licensing available |
+| [NLTK](http://nltk.org/) | Wordnet access for BB task | [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |
 
 # Resources
 
