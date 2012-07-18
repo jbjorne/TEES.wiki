@@ -1,1 +1,32 @@
-Todo
+To get started with TEES, download the [latest stable release](https://github.com/jbjorne/TEES/downloads) from or the [current version](https://github.com/jbjorne/TEES) from the repository. After downloading, TEES can optionally be installed as a module using "setup.py", but this is not required, and the program can simply be used from the unpacked archive.
+
+However, before using TEES the external programs and datafiles need to be installed using _configure.py_, located in the package root directory. After TEES had been configured, you can predict events or relations for text with _classify.py_. Using the "-t" (task) switch, you can select one of the pre-computed models ([listed here](https://github.com/jbjorne/TEES/wiki/Classifying)). For example, to run TEES prediction for the BioNLP 2011 GENIA development corpus, use:
+
+`python classify.py -t GE-devel -i GE-devel.xml -o OUTSTEM`
+ 
+where "OUTSTEM" is the output file stem. To try TEES on unannotated text, you can give "classify.py" a PubMed citation id, such as:
+
+`python classify.py -t GE -i 12345 -o OUTSTEM`
+  
+TEES will use the integrated preprocessing pipeline to split the text into
+sentences (with the GENIA Sentence Splitter), detect named entities (with 
+BANNER) and parse the text (with BLLIP parser, the McClosky biomodel and 
+Stanford format conversion), after which events are detected from the document.
+
+
+Using TEES
+==========
+
+The primary user interface to TEES consists of the following programs
+
+ * classify.py - Predict events/relations with an existing model
+ * train.py - Train a new event/relation extraction model
+ * batch.py - Batch process large sets of input files
+ * configure.py - Install TEES models, external tools and corpora
+ 
+For information on using these programs, see the TEES wiki at 
+https://github.com/jbjorne/TEES/wiki
+
+TEES also has a number of modules that can be used as standalone executables,
+including the wrappers for external tools such as parsers. A list of these
+executables can be found at https://github.com/jbjorne/TEES/wiki/Executables
