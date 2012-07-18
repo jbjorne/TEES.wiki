@@ -8,14 +8,9 @@ where "OUTSTEM" is the output file stem. To try TEES on unannotated text, you ca
 
 `python classify.py -t GE -i 12345 -o OUTSTEM`
   
-TEES will use the integrated preprocessing pipeline to split the text into
-sentences (with the GENIA Sentence Splitter), detect named entities (with 
-BANNER) and parse the text (with BLLIP parser, the McClosky biomodel and 
-Stanford format conversion), after which events are detected from the document.
+TEES will use the integrated preprocessing pipeline to split the text into sentences (with the GENIA Sentence Splitter), detect named entities (with BANNER) and parse the text (with BLLIP parser, the McClosky biomodel and Stanford format conversion), after which events are detected from the document.
 
-
-Using TEES
-==========
+## Using TEES
 
 The primary user interface to TEES consists of the following programs
 
