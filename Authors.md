@@ -1,8 +1,8 @@
 The Turku Event Extraction System (TEES) is developed by the [Turku BioNLP Group](http://bionlp.utu.fi/) of professor Tapio Salakoski, at [University of Turku](http://www.utu.fi/).
 
-TEES 2.0 was made by [Jari Björne](https://github.com/jbjorne).
+TEES 2.0 was made by Jari Björne.
 
-TEES 1.x was made by [Jari Björne](https://github.com/jbjorne), Filip Ginter, Juho Heimonen, Antti Airola and Tapio Pahikkala.
+TEES 1.x was made by Jari Björne, Filip Ginter, Juho Heimonen, Antti Airola and Tapio Pahikkala.
 
 We thank Sofie Van Landeghem, Pontus Stenetorp and Martin Gerner for reporting bugs that were later fixed.
 
