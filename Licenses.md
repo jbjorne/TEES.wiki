@@ -30,8 +30,23 @@ The BioNLP'11, BioNLP'09 and DDI'11 corpora are generally free for scientific us
 
 The external programs TEES uses are generally free for scientific use, provided they are properly cited.
 
-| Program | License |
+| Program | TEES Usage | License |
 |:-----------|:-----------|:-----------|
-| [SVM-multiclass](svmlight.joachims.org/svm_multiclass.html) | Non-commercial use only. Cannot be redistributed |
-| [BANNER](http://banner.sourceforge.net/) | [Common Public License 1.0](http://www.opensource.org/licenses/cpl1.0.php) |
-| | |
+| [SVM-multiclass](svmlight.joachims.org/svm_multiclass.html) | classification and training | Non-commercial use only. Cannot be redistributed |
+| [GENIA Sentence Splitter](http://www.nactem.ac.uk/y-matsu/geniass/) | preprocessing | Non-commercial use only |
+| [BANNER](http://banner.sourceforge.net/) | preprocessing | [Common Public License 1.0](http://www.opensource.org/licenses/cpl1.0.php) |
+| [BLLIP Parser and David McClosky's biomodel](http://bllip.cs.brown.edu/resources.shtml) | preprocessing | See [readme](https://github.com/BLLIP/bllip-parser) |
+| [Stanford Parser](http://nlp.stanford.edu/software/lex-parser.shtml) | | [GNU General Public License](http://www.gnu.org/licenses/gpl-2.0.html) (v2 or later). Commercial licensing available |
+| NLTK(http://nltk.org/) | Wordnet access for BB task | [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0) |
+
+# Resources
+
+TEES uses for training datasets providing contextual information on the biological domain of the task. Some of these datasets, or resources derived from them, are downloaded and used as machine learning features for training certain models. If working on these tasks, more information about these resources can be found on their webpages.
+
+| Resource | TEES task | License |
+|:-----------|:-----------|
+| [DrugBank XML](http://www.drugbank.ca/downloads/) | DDI | Non-commercial use only | 
+| [WordNet](http://wordnet.princeton.edu/wordnet/) | BB | [WordNet 3.0 license](http://wordnet.princeton.edu/wordnet/license/) |
+| [LPSN List of Prokaryotic names with Standing in Nomenclature](http://www.bacterio.cict.fr/) | BB | non-commercial use |
+| [UniProt bacsu](http://www.uniprot.org/docs/bacsu) | REN | [Creative Commons Attribution-NoDerivs](http://www.uniprot.org/help/license) |
+| [SubtiWiki](http://subtiwiki.uni-goettingen.de/wiki/index.php/Main_Page) | REN | Community Wiki |
