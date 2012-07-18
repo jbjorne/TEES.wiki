@@ -1,14 +1,14 @@
 Training TEES is done with the program _train.py_ which produces a model file that can be used with _classify.py_ to predict events/relations. Training TEES requires a corpus, divided into a training (train), parameter optimization (devel) and performance testing (test) set. The simplest way to train TEES is to use one of the included corpora. For example, if we wanted to train a model for the GE corpus, we could do it with the following command:
 
-`python train.py -t GE -u -m -o OUTDIR -c REMOTE`
+`python train.py -t GE -o OUTDIR -c REMOTE`
 
 In the command, the -t (task) switch defines the GE corpus. Using the task switch allows train.py to use many predefined values suitable for that known corpus. All of these values can also be overridden with the command line parameters, but using a defined task is an easy way to get started with building a new model. 
 
-Two things you need to decide when training, is whether you want the system to be trained for unmerging (-u) and modifier detection (-m). These are relevant only if you are using an event detector, the default, as opposed to a relation detector. The unmerging switch (-u) needs to be used whenever your corpus has events that have a trigger word (as opposed to simple pairwise relations). The modifier switch (-m) means the model will be trained to detect _speculation_ and _negation_, provided these attributes are annotated for your training events.
-
 You always need to define an outdir parameter (-o). This is the directory that train.py will use for its intermediate files, and here you can also find the "log.txt" which records the whole training process. If the model file switches (--develModel and --testModel) are undefined, they will also appear in the output directory. If used, these switches should define the absolute path to the models to be created. If the model name ends with a ".zip" suffix, the model will be a compressed archive, otherwise it will be a directory.
 
-Finally, the remove connection switch (-c) allows you to send the time-consuming SVM parameter optimization search to your cluster, enabling fast parallel processing. Remote connections are introduced in the following section.
+The remote connection switch (-c) allows you to send the time-consuming SVM parameter optimization search to your cluster, enabling fast parallel processing. Remote connections are introduced in the following section.
+
+Other options for train.py largely depend on whether you are training a single-stage or multi-stage detector. A single stage detector does one round of machine learning, such as EdgeDetector, EntityDetector or ModifierDetector. A multi-stage detector consists of several single-stage detector forming a pipeline, e.g. the EventDetector first detects trigger words with an EntityDetector, then event argumenst with and EdgeDetector and finally builds valid event structures with an UnmergingDetector. The EventDetector can also use a ModifierDetector to predict _negation_ and _speculation_ if these modifiers have been annotated in the training data. The Detector-class to use is determined automatically if the task argument is used, or it can be defined manually, as the command to import a named Detector-class. If a single-stage detector is used, the "example-*" arguments are used for its settings, and if an EventDetector is used, the arguments named with its subcomponents are used.
 
 # Remote Connections
 
