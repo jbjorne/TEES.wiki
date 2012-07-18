@@ -22,9 +22,9 @@ The BioNLP'11, BioNLP'09 and DDI'11 corpora are generally free for scientific us
 
 | Shared Task | Home Page |
 |:-----------|:-----------|
-| BioNLP'11 | [https://sites.google.com/site/bionlpst/] |
-| BioNLP'09 | [http://www.nactem.ac.uk/tsujii/GENIA/SharedTask/] |
-| DDI'11 | [http://labda.inf.uc3m.es/DDIExtraction2011/] |
+| BioNLP'11 | [https://sites.google.com/site/bionlpst/](https://sites.google.com/site/bionlpst/) |
+| BioNLP'09 | [http://www.nactem.ac.uk/tsujii/GENIA/SharedTask/](http://www.nactem.ac.uk/tsujii/GENIA/SharedTask/) |
+| DDI'11 | [http://labda.inf.uc3m.es/DDIExtraction2011/](http://labda.inf.uc3m.es/DDIExtraction2011/) |
 
 # External Programs
 
