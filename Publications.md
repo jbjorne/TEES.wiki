@@ -1,3 +1,6 @@
+### 2012
+ * Jari Björne, Sofie Van Landeghem, Sampo Pyysalo, Tomok Ohta, Filip Ginter, Yves Van de Peer, Sofia Ananiadou and Tapio Salakoski, PubMed-Scale Event Extraction for Post-Translational Modifications, Epigenetics and Protein Structural Relations. Proceedings of BioNLP 2012, pages 82-90, 2012. [PDF]({http://aclweb.org/anthology-new/W/W12/W12-2410.pdf)
+
 ### 2011
  * Jari Björne, Juho Heimonen, Filip Ginter, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Extracting Contextualized Complex Biological Events with Rich Graph-Based Feature Sets. Computational Intelligence 27, 541--557, 2011.
  * Jari Björne, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Drug-Drug Interaction Extraction with RLS and SVM Classifiers. In: Isabel Segura-Bedmar, Paloma Martinez, Daniel Sanchez-Cisneros (Eds.), Proceedings of the First Challenge task on Drug- Drug Interaction Extraction (DDIExtraction 2011), 35-42, CEUR Workshop Proceedings, 2011.
