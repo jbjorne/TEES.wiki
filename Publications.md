@@ -1,5 +1,6 @@
 ### 2012
- * Jari Björne, Sofie Van Landeghem, Sampo Pyysalo, Tomoko Ohta, Filip Ginter, Yves Van de Peer, Sofia Ananiadou and Tapio Salakoski, PubMed-Scale Event Extraction for Post-Translational Modifications, Epigenetics and Protein Structural Relations. Proceedings of BioNLP 2012, pages 82-90, 2012. [PDF]({http://aclweb.org/anthology-new/W/W12/W12-2410.pdf)
+ * Jari Björne, Sofie Van Landeghem, Sampo Pyysalo, Tomoko Ohta, Filip Ginter, Yves Van de Peer, Sofia Ananiadou and Tapio Salakoski, PubMed-Scale Event Extraction for Post-Translational Modifications, Epigenetics and Protein Structural Relations. Proceedings of BioNLP 2012, pages 82-90, 2012. [PDF](http://aclweb.org/anthology-new/W/W12/W12-2410.pdf)
+ * Jari Björne, Filip Ginter and Tapio Salakoski, University of Turku in the BioNLP'11 Shared Task. BMC Bioinformatics 2012, 13(Suppl 11):S4 [PDF](http://www.biomedcentral.com/content/pdf/1471-2105-13-S11-S4.pdf)
 
 ### 2011
  * Jari Björne, Juho Heimonen, Filip Ginter, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Extracting Contextualized Complex Biological Events with Rich Graph-Based Feature Sets. Computational Intelligence 27, 541--557, 2011. [PDF](http://onlinelibrary.wiley.com/doi/10.1111/j.1467-8640.2011.00399.x/pdf)
