@@ -1,6 +1,6 @@
 Turku Event Extraction System (TEES) is a free and open source natural language processing system developed for the extraction of events and relations from biomedical text. It is written mostly in Python, and should work in generic Unix/Linux environments.
 
-TEES has been evaluated in the following Shared Tasks. Mdels for predicting their targets are provided with TEES and can be used on any unannotated text.
+TEES has been evaluated in the following Shared Tasks. Models for predicting their targets are provided with TEES and can be used on any unannotated text.
 
  * [BioNLP 2009 Shared Task](http://www.nactem.ac.uk/tsujii/GENIA/SharedTask/) (1st place)
  * [BioNLP 2011 Shared Task](https://sites.google.com/site/bionlpst/) (1st place in 4/8 tasks, only system to participate in all tasks)
