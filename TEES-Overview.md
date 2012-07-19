@@ -81,11 +81,11 @@ TEES provides precomputed models for all the BioNLP'11, BioNLP'09 and DDI Shared
 
 Most TEES programs save all on-screen output into a log file, to help keep a record of experiments done. These log files are usually named as "*log.txt". When a log file already exists, the default behaviour of TEES is to append to it, so when re-running an experiment, the latest record is at the end of the file. 
 
-TEES logging is based on the StreamModifier class, which wraps Python's stdout and stderr streams. This allows saving also the output of external programs run as subprocesses. The most important TEES programs that write logs are train and classify. Logging can be turned off by passing None as the log-argument of these programs/functions and more detailed control of logging is available via the functions in the Utils.Stream module. 
+TEES logging is based on the [StreamModifier](http://jbjorne.github.com/TEES/apidoc/TEES.Utils.Stream.StreamModifier-class.html) class, which wraps Python's stdout and stderr streams. This allows saving also the output of external programs run as subprocesses. The most important TEES programs that write logs are train and classify. Logging can be turned off by passing None as the log-argument of these programs/functions and more detailed control of logging is available via the functions in the Utils.Stream module. 
 
 # Parameter Sets
 
-Many TEES components, such as the ExampleBuilder classes, have a great number of parameters that define their behaviour. In order to keep the number of method and command line arguments manageable, as well as provide consistent parameter validation, these components take some arguments as _parameter sets_. These parameter sets are processed with the [Parameters](http://jbjorne.github.com/TEES/apidoc/TEES.Utils.Parameters-module.html) module, and can be passed as parameter/value dictionaries or strings. When giving parameters as strings (such as when using the command line interface) the following format is used:
+Many TEES components, such as the [ExampleBuilder](http://jbjorne.github.com/TEES/apidoc/TEES.ExampleBuilders-module.html) classes, have a great number of parameters that define their behaviour. In order to keep the number of method and command line arguments manageable, as well as provide consistent parameter validation, these components take some arguments as _parameter sets_. These parameter sets are processed with the [Parameters](http://jbjorne.github.com/TEES/apidoc/TEES.Utils.Parameters-module.html) module, and can be passed as parameter/value dictionaries or strings. When giving parameters as strings (such as when using the command line interface) the following format is used:
 
 `parameter1:parameter2=value:parameter4=value1,value2:parameter5`
 
