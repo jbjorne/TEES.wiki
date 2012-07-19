@@ -20,7 +20,7 @@ The classification program also has a demonstration mode where a single abstract
 
 # Models
 
-The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
+The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". If no suffic is given, a "-test" model is assumed. Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
 
 | Model | Shared Task | Description | Devel F-score | Test F-score |
 |:-----------|:-----------|:-----------|:-----------|:-----------|
@@ -39,7 +39,7 @@ The following table lists the models provided with TEES 2.0. They can be used wi
 
 (b) GENIA results are _Approximate Span/Approximate Recursive_ criterion F-scores for tasks 1/2/3. The task 2 _Approximate Span/Approximate Recursive_ F-score, used in the Shared Task, is not provided by the current online evaluation system and is thus unavailable for the test set.
 
-(c) In the DDI and BI tasks named entities given in the shared task included entity types other than "Protein" that cannot be detected with BANNER. For these tasks there are included experimental DDI-FULL and BI-FULL models which enable DDI and BI relations to be extracted from unannotated text.
+(c) In the DDI and BI tasks given named entities include entity types other than "Protein" that cannot be detected with BANNER. For these tasks there are additional, experimental _DDI-FULL_ and _BI-FULL_ models which enable DDI and BI relation extraction from unannotated text.
 
 # Batch Processing
 
