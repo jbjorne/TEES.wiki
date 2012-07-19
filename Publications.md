@@ -8,13 +8,13 @@
  * Jari Björne, Tapio Salakoski, Generalizing Biomedical Event Extraction. In: Proceedings of the BioNLP Shared Task 2011 Workshop, 183--191, Association for Computational Linguistics, 2011. [PDF](http://www.aclweb.org/anthology-new/W/W11/W11-1828.pdf)
 
 ### 2010
- * Jari Björne, Finter Ginter, Sampo Pyysalo, Jun'ichi Tsujii, Tapio Salakoski, Complex Event Extraction at PubMed Scale . Bioinformatics (ISMB'2010 proceedings volume) 26, 382-390, 2010.
- * Jari Björne, Filip Ginter, Sampo Pyysalo, Jun'ichi Tsujii, Tapio Salakoski, Scaling up Biomedical Event Extraction to the Entire PubMed. In: Proceedings of the 2010 Workshop on Biomedical Natural Language Processing, pp. 28-36, 2010.
- * Juho Heimonen, Jari Björne, Tapio Salakoski, Reconstruction of Semantic Relationships from Their Projections in Biomolecular Domain. In: Proceedings of the 2010 Workshop on Biomedical Natural Language Processing, 108--116, Association for Computational Linguistics, 2010.
+ * Jari Björne, Finter Ginter, Sampo Pyysalo, Jun'ichi Tsujii, Tapio Salakoski, Complex Event Extraction at PubMed Scale . Bioinformatics (ISMB'2010 proceedings volume) 26, 382-390, 2010. [PDF](http://bioinformatics.oxfordjournals.org/content/26/12/i382.full.pdf+html)
+ * Jari Björne, Filip Ginter, Sampo Pyysalo, Jun'ichi Tsujii, Tapio Salakoski, Scaling up Biomedical Event Extraction to the Entire PubMed. In: Proceedings of the 2010 Workshop on Biomedical Natural Language Processing, pp. 28-36, 2010. [PDF](aclweb.org/anthology-new/W/W10/W10-1904.pdf)
+ * Juho Heimonen, Jari Björne, Tapio Salakoski, Reconstruction of Semantic Relationships from Their Projections in Biomolecular Domain. In: Proceedings of the 2010 Workshop on Biomedical Natural Language Processing, 108--116, Association for Computational Linguistics, 2010. [PDF](www.aclweb.org/anthology/W10-1914)
 
 ### 2009
- * Jari Björne, Filip Ginter, Juho Heimonen, Sampo Pyysalo, Tapio Salakoski, Learning to Extract Biological Event and Relation Graphs. In: Proceedings of the 17th Nordic Conference of Computational Linguistics NODALIDA 2009, NEALT Proceedings Series Vol. 4 (2009), 18-25, Northern European Association for Language Technology (NEALT), 2009.
- * Jari Björne, Juho Heimonen, Filip Ginter, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Extracting Complex Biological Events with Rich Graph-Based Feature Sets. In: Proceedings of the BioNLP 2009 Workshop Companion Volume for Shared Task, 10-18, Association for Computational Linguistics (ACL), 2009.
+ * Jari Björne, Filip Ginter, Juho Heimonen, Sampo Pyysalo, Tapio Salakoski, Learning to Extract Biological Event and Relation Graphs. In: Proceedings of the 17th Nordic Conference of Computational Linguistics NODALIDA 2009, NEALT Proceedings Series Vol. 4 (2009), 18-25, Northern European Association for Language Technology (NEALT), 2009. [PDF](beta.visl.sdu.dk/~eckhard/nodalida/paper_40.pdf)
+ * Jari Björne, Juho Heimonen, Filip Ginter, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Extracting Complex Biological Events with Rich Graph-Based Feature Sets. In: Proceedings of the BioNLP 2009 Workshop Companion Volume for Shared Task, 10-18, Association for Computational Linguistics (ACL), 2009. [PDF](www.aclweb.org/anthology/W09-1402.pdf)
 
 ### 2008
- * Jari Björne, Sampo Pyysalo, Filip Ginter, Tapio Salakoski, How Complex are Complex Protein-protein Interactions?. In: Proceedings of SMBM 2008, 2008.
+ * Jari Björne, Sampo Pyysalo, Filip Ginter, Tapio Salakoski, How Complex are Complex Protein-protein Interactions?. In: Proceedings of SMBM 2008, 2008. [PDF](http://mars.cs.utu.fi/smbm2008/files/smbm2008proceedings/smbmpaper_17.pdf)
