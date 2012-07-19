@@ -1,4 +1,4 @@
-Once TEES has been setup with [configure.py](http://jbjorne.github.com/TEES/apidoc/TEES.batch-module.html) and if the models have been installed, events and relations can be predicted. Assuming the preprocessing tools have also been installed, unparsed text can be used as input. To predict events/relations with TEES, [classify.py](http://jbjorne.github.com/TEES/apidoc/TEES.classify%27-module.html) is used. The program takes several arguments, and the mandatory ones are the following:
+Once TEES has been setup with [configure.py](http://jbjorne.github.com/TEES/apidoc/TEES.configure-module.html) and if the models have been installed, events and relations can be predicted. Assuming the preprocessing tools have also been installed, unparsed text can be used as input. To predict events/relations with TEES, [classify.py](http://jbjorne.github.com/TEES/apidoc/TEES.classify-module.html) is used. The program takes several arguments, and the mandatory ones are the following:
 
 | Argument | Description |
 |:-----------|:-----------|
