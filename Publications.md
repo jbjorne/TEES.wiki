@@ -1,10 +1,10 @@
 ### 2012
- * Jari Björne, Sofie Van Landeghem, Sampo Pyysalo, Tomok Ohta, Filip Ginter, Yves Van de Peer, Sofia Ananiadou and Tapio Salakoski, PubMed-Scale Event Extraction for Post-Translational Modifications, Epigenetics and Protein Structural Relations. Proceedings of BioNLP 2012, pages 82-90, 2012. [PDF]({http://aclweb.org/anthology-new/W/W12/W12-2410.pdf)
+ * Jari Björne, Sofie Van Landeghem, Sampo Pyysalo, Tomoko Ohta, Filip Ginter, Yves Van de Peer, Sofia Ananiadou and Tapio Salakoski, PubMed-Scale Event Extraction for Post-Translational Modifications, Epigenetics and Protein Structural Relations. Proceedings of BioNLP 2012, pages 82-90, 2012. [PDF]({http://aclweb.org/anthology-new/W/W12/W12-2410.pdf)
 
 ### 2011
- * Jari Björne, Juho Heimonen, Filip Ginter, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Extracting Contextualized Complex Biological Events with Rich Graph-Based Feature Sets. Computational Intelligence 27, 541--557, 2011.
- * Jari Björne, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Drug-Drug Interaction Extraction with RLS and SVM Classifiers. In: Isabel Segura-Bedmar, Paloma Martinez, Daniel Sanchez-Cisneros (Eds.), Proceedings of the First Challenge task on Drug- Drug Interaction Extraction (DDIExtraction 2011), 35-42, CEUR Workshop Proceedings, 2011.
- * Jari Björne, Tapio Salakoski, Generalizing Biomedical Event Extraction. In: Proceedings of the BioNLP Shared Task 2011 Workshop, 183--191, Association for Computational Linguistics, 2011.
+ * Jari Björne, Juho Heimonen, Filip Ginter, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Extracting Contextualized Complex Biological Events with Rich Graph-Based Feature Sets. Computational Intelligence 27, 541--557, 2011. [PDF](http://onlinelibrary.wiley.com/doi/10.1111/j.1467-8640.2011.00399.x/pdf)
+ * Jari Björne, Antti Airola, Tapio Pahikkala, Tapio Salakoski, Drug-Drug Interaction Extraction from Biomedical Texts with RLS and SVM Classifiers. In: Isabel Segura-Bedmar, Paloma Martinez, Daniel Sanchez-Cisneros (Eds.), Proceedings of the First Challenge task on Drug- Drug Interaction Extraction (DDIExtraction 2011), 35-42, CEUR Workshop Proceedings, 2011. [PDF](http://ceur-ws.org/Vol-761/paper4.pdf) 
+ * Jari Björne, Tapio Salakoski, Generalizing Biomedical Event Extraction. In: Proceedings of the BioNLP Shared Task 2011 Workshop, 183--191, Association for Computational Linguistics, 2011. [PDF](http://www.aclweb.org/anthology-new/W/W11/W11-1828.pdf)
 
 ### 2010
  * Jari Björne, Finter Ginter, Sampo Pyysalo, Jun'ichi Tsujii, Tapio Salakoski, Complex Event Extraction at PubMed Scale . Bioinformatics (ISMB'2010 proceedings volume) 26, 382-390, 2010.
