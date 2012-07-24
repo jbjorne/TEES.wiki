@@ -49,12 +49,14 @@ The batch processing tool _batch.py_ is a simple program that walks a tree of in
 
 The batch program has a _command_ argument which is the template for the program to be run for a matching input file. For example, we could have the following file tree which needs to be processed with TEES.
 
-* dir1
-  * input1.tar.gz
-  * otherfile.txt
-  * dir2
-    * input2.tar.gz
-    * input3.tar.gz
+```
+dir1
+   |- input1.tar.gz
+   |- otherfile.txt
+   |- dir2
+         |-input2.tar.gz
+         |-input3.tar.gz
+```
 
 The files input1-3 are archives containing a number of documents stored in ASCII txt-files inside the archive. To predict GE-type events for the input files, the following command could be used:
 
@@ -76,12 +78,14 @@ After the input and job scheduling arguments are defined, the actual command is 
 
 The batch processing program can also be given an optional output argument. If the output argument is defined, the %o marker will refer to an output directory corresponding to the input directory. For example, if in the preceding example the -o switch of _batch.py_ was used to define an output directory /outdir, the output files would appear in a replicate directory structure.
 
-* dir1 --------------------------------- outdir
-  * input1.tar.gz ------------------------ input1.tar.gz-OUTPUTFILE
-  * otherfile.txt ------------------------ (skipped by regex)
-  * dir2 --------------------------------- dir2
-    * input2.tar.gz ------------------------ input2.tar.gz-OUTPUTFILE
-    * input3.tar.gz ------------------------ input2.tar.gz-OUTPUTFILE
+```
+dir1 .................................. outdir
+   |- input1.tar.gz ....................... |- input1.tar.gz-OUTPUTFILE
+   |- otherfile.txt ....................... |- (skipped by regex)
+   |- dir2 ................................ |- dir2
+         |-input2.tar.gz ........................ |- input2.tar.gz-OUTPUTFILE
+         |-input3.tar.gz ........................ |- input2.tar.gz-OUTPUTFILE
+```
 
 In this case, the batch processing command would be of the form:
 
@@ -90,3 +94,5 @@ In this case, the batch processing command would be of the form:
 When using a separate output directory, _classify.py_ is given an output argument of "%o/%b" which gets expanded to the current output directory plus the input file name, leading to the mirrored directory structure shown above.
 
 ## Using multiple models
+
+To be written
