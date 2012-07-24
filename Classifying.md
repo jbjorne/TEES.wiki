@@ -18,7 +18,7 @@ Normally preprocessing is disabled only when classifying a built-in corpus file.
 
 The classification program also has a demonstration mode where a single abstract from PubMed can be dynamically downloaded and classified as input. If an integer is passed as the _input_ argument, _classify.py_ attempts to download and classify an article abstract with that PubMed id.
 
-# Models
+# Models <a id="abcd"></a>
 
 The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". If no suffic is given, a "-test" model is assumed. Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
 
