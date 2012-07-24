@@ -1,4 +1,4 @@
-Once TEES has been setup with _configure.py_ and if the models have been installed, events and relations can be predicted. Assuming the preprocessing tools have also been installed, unparsed text can be used as input. To predict events/relations with TEES, _classify.py_ is used. The program takes several arguments, and the mandatory ones are the following:
+Once TEES has been setup with [configure.py](http://jbjorne.github.com/TEES/apidoc/TEES.configure-module.html) and if the models have been installed, events and relations can be predicted. Assuming the preprocessing tools have also been installed, unparsed text can be used as input. To predict events/relations with TEES, [classify.py](http://jbjorne.github.com/TEES/apidoc/TEES.classify-module.html) is used. The program takes several arguments, and the mandatory ones are the following:
 
 | Argument | Description |
 |:-----------|:-----------|
@@ -20,7 +20,7 @@ The classification program also has a demonstration mode where a single abstract
 
 # Models
 
-The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
+The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". If no suffic is given, a "-test" model is assumed. Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
 
 | Model | Shared Task | Description | Devel F-score | Test F-score |
 |:-----------|:-----------|:-----------|:-----------|:-----------|
@@ -39,13 +39,13 @@ The following table lists the models provided with TEES 2.0. They can be used wi
 
 (b) GENIA results are _Approximate Span/Approximate Recursive_ criterion F-scores for tasks 1/2/3. The task 2 _Approximate Span/Approximate Recursive_ F-score, used in the Shared Task, is not provided by the current online evaluation system and is thus unavailable for the test set.
 
-(c) In the DDI and BI tasks named entities given in the shared task included entity types other than "Protein" that cannot be detected with BANNER. For these tasks there are included experimental DDI-FULL and BI-FULL models which enable DDI and BI relations to be extracted from unannotated text.
+(c) In the DDI and BI tasks given named entities include entity types other than "Protein" that cannot be detected with BANNER. For these tasks there are additional, experimental _DDI-FULL_ and _BI-FULL_ models which enable DDI and BI relation extraction from unannotated text.
 
 # Batch Processing
 
 TEES can be used to process large amounts of data and has been successfully used to extract events for GE, EPI and REL tasks from all PubMed abstracts and all PMC full text articles. The resulting event dataset can be used through the [EVEX database](http://www.evexdb.org/). TEES 2.0 includes the batch system used for this large scale text mining, enabling the same approach to be used by other researchers.
 
-The batch processing tool _batch.py_ is a simple program that walks a tree of input files and launches processes for those matching defined criteria. It is not specifically tied to any TEES program, but will most commonly be used with _classify.py_ for large scale text mining. In such work, it is recommended to divide the input data into small, manageable batches (e.g. the size of a BioNLP'11 training set would be good for many systems) and then parallelize the processing in a cluster environment. After such input tree is constructed, _batch.py_ can automated the rest of the processing.
+The batch processing tool _batch.py_ is a simple program that walks a tree of input files and launches processes for those matching defined criteria. It is not specifically tied to any TEES program, but will most commonly be used with _classify.py_ for large scale text mining. In such work, it is recommended to divide the input data into small, manageable batches (e.g. the size of a BioNLP'11 training set would be good for many systems) and then parallelize the processing in a cluster environment. After such an input tree is constructed, _batch.py_ can automate the rest of the processing.
 
 The batch program has a _command_ argument which is the template for the program to be run for a matching input file. For example, we could have the following file tree which needs to be processed with TEES.
 

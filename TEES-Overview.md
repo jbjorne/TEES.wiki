@@ -1,3 +1,11 @@
+Turku Event Extraction System (TEES) is a free and open source natural language processing system developed for the extraction of events and relations from biomedical text. It is written mostly in Python, and should work in generic Unix/Linux environments.
+
+TEES has been evaluated in the following Shared Tasks. Models for predicting their targets are provided with TEES and can be used on any unannotated text.
+
+ * [BioNLP 2009 Shared Task](http://www.nactem.ac.uk/tsujii/GENIA/SharedTask/) (1st place)
+ * [BioNLP 2011 Shared Task](https://sites.google.com/site/bionlpst/) (1st place in 4/8 tasks, only system to participate in all tasks)
+ * [DDI 2011 (Drug-drug interactions) Challenge](http://labda.inf.uc3m.es/DDIExtraction2011/) (4th place, at 96% of the performance of the best system)
+
 Biomedical event extraction  refers to the automatic detection of molecular interactions from research articles. Events can accurately represent complex statements, e.g. the sentence “Protein A causes protein B to bind protein C” produces the event CAUSE(A, BIND(B, C)). Such formal structures can be processed with computational methods, allowing large-scale analysis of the literature, as well as applications such as pathway construction.
 
 [[event-example.png|width=700px|align=center]]
@@ -16,7 +24,7 @@ TEES has no intrinsic concept of an event. A relation is a single interaction ed
 
 # Interaction XML
 
-Interaction XML is the file format TEES uses for event and relation extraction. In a sense, interaction XML is the interface of TEES, as all TEES components read and write it. Customized processing pipelines can thus be made from components that are linked by only a shared file format, and TEES can be linked to larger NLP pipelines by converting to and from this interaction XML representation. Below is an example of an interaction XML file, containing one document from the BioNLP'11 GENIA development set.
+Interaction XML is the file format TEES uses for event and relation extraction. In a sense, interaction XML is the interface of TEES, as all TEES components read and write it. Customized processing pipelines can thus be made from components that are linked by only a shared file format, and TEES can be linked to larger NLP pipelines by converting to and from this interaction XML representation. Below is an example of an interaction XML file, containing one sentence from the BioNLP'11 GENIA development set.
 
 ```xml
 <corpus source="GE">
@@ -57,7 +65,7 @@ Interaction XML is the file format TEES uses for event and relation extraction. 
 ```
 The root node of each interaction XML file is a corpus element. A corpus consists of documents, which can represent spans of text such as abstracts. Interactions can exist between words in a document, but cannot cross document boundaries. The text of the document is divided into a number of sentences, which contain the entities and interactions that make up relations or events. The example sentence here contains two events, implicitly defined by the trigger entities and their outgoing edges, the first event consisting of the entity GE.d6.s0.e28 and its outgoing edges GE.d6.s0.i0 and GE.d6.s0.i1, and the second of the entity GE.d6.s0.e29 and its outgoing edge GE.d6.s0.i2.
 
-Each sentence can contain an analyses-element which stores supporting information for event/relation extraction, such as automatically generated parses. Most elements have an id-attribute which should be unique for that element within its scope. TEES generates nested hierarchical ids which allow e.g. grepping of the XML document for specific items of interest. For users already familiar with interaction XML, the main change in TEES 2.0 is that for character offsets the end of the span is the index immediately after its last character, a common convention in programming languages such as Python and Java (in earlier versions of TEES the end of the span was the index of the last character in the span).
+Each sentence can contain an analyses-element which stores supporting information for event/relation extraction, such as automatically generated parses. Most elements have an id-attribute which should be unique for that element within its scope. To ensure uniqueness, when TEES needs to automatically generate these ids, it uses a nested hierarchical id scheme which also allows e.g. grepping of the XML document for a specific level of items of interest. For users already familiar with interaction XML, the main change in TEES 2.0 is that for character offsets the end of the span is the index immediately after its last character, a common convention in programming languages such as Python and Java (in earlier versions of TEES the end of the span was the index of the last character in the span).
 
 # Training, Classification and Models
 
@@ -73,11 +81,13 @@ TEES provides precomputed models for all the BioNLP'11, BioNLP'09 and DDI Shared
 
 Most TEES programs save all on-screen output into a log file, to help keep a record of experiments done. These log files are usually named as "*log.txt". When a log file already exists, the default behaviour of TEES is to append to it, so when re-running an experiment, the latest record is at the end of the file. 
 
-TEES logging is based on the StreamModifier class, which wraps Python's stdout and stderr streams. This allows saving also the output of external programs run as subprocesses. The most important TEES programs that write logs are train and classify. Logging can be turned off by passing None as the log-argument of these programs/functions and more detailed control of logging is available via the functions in the Utils.Stream module. 
+TEES logging is based on the [StreamModifier](http://jbjorne.github.com/TEES/apidoc/TEES.Utils.Stream.StreamModifier-class.html) class, which wraps Python's stdout and stderr streams. This allows saving also the output of external programs run as subprocesses. The most important TEES programs that write logs are train and classify. Logging can be turned off by passing None as the log-argument of these programs/functions and more detailed control of logging is available via the functions in the Utils.Stream module.
+
+The default TEES models and converted corpora are also provided with the log files of the processes that built them, stored at the data directory where they are installed. These logs can provide an idea of what the output of such processes should look like, when running your own work with TEES.
 
 # Parameter Sets
 
-Many TEES components, such as the ExampleBuilder classes, have a great number of parameters that define their behaviour. In order to keep the number of method and command line arguments manageable, as well as provide consistent parameter validation, these components take some arguments as _parameter sets_. These parameter sets are processed with the Utils.Parameters module, and can be passed as parameter/value dictionaries or strings. When giving parameters as strings (such as when using the command line interface) the following format is used:
+Many TEES components, such as the [ExampleBuilder](http://jbjorne.github.com/TEES/apidoc/TEES.ExampleBuilders-module.html) classes, have a great number of parameters that define their behaviour. In order to keep the number of method and command line arguments manageable, as well as provide consistent parameter validation, these components take some arguments as _parameter sets_. These parameter sets are processed with the [Parameters](http://jbjorne.github.com/TEES/apidoc/TEES.Utils.Parameters-module.html) module, and can be passed as parameter/value dictionaries or strings. When giving parameters as strings (such as when using the command line interface) the following format is used:
 
 `parameter1:parameter2=value:parameter4=value1,value2:parameter5`
 
