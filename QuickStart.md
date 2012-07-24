@@ -4,7 +4,7 @@ However, before using TEES the external programs and datafiles need to be instal
 
 `python configure.py`
 
-After TEES had been configured, you can predict events or relations for text with _classify.py_. Using the "-m" (model) switch, you can select one of the pre-computed models ([listed here](https://github.com/jbjorne/TEES/wiki/Classifying)). For example, to run TEES prediction for the BioNLP 2011 GENIA development corpus, use:
+After TEES had been configured, you can predict events or relations for text with _classify.py_. Using the "-m" (model) switch, you can select one of the pre-computed models ([listed here](https://github.com/jbjorne/TEES/wiki/Classifying#wiki-models)). For example, to run TEES prediction for the BioNLP 2011 GENIA development corpus, use:
 
 `python classify.py -m GE-devel -i GE-devel -o OUTSTEM`
  
