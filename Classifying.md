@@ -20,7 +20,7 @@ The classification program also has a demonstration mode where a single abstract
 
 # Models <a id="models"></a>
 
-The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". If no suffic is given, a "-test" model is assumed. Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
+The following table lists the models provided with TEES 2.0. They can be used with classify.py, with the -m parameter, with the optional suffix "-devel" or "-test". If no suffix is given, a "-test" model is assumed. Performance may vary slightly depending on the environment (e.g. 32 vs 64 bit) in which the program is used.
 
 | Model | Shared Task | Description | Devel F-score | Test F-score |
 |:-----------|:-----------|:-----------|:-----------|:-----------|
