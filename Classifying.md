@@ -95,4 +95,18 @@ When using a separate output directory, _classify.py_ is given an output argumen
 
 ## Using multiple models
 
-To be written
+Sometimes multiple tasks need to be predicted for the same input files. In case these tasks use the same preprocessing settings, a lot of time can be saved by re-using the preprocessor output. For example, it might be necessary to predict also the EPI and REL tasks for the example used in the previous section. First, the GE task is predicted, and the output is directed into a new directory.
+
+`python batch.py -i /dir1 -o /outdir -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %o/%b-%j -m %j" -j GE`
+
+Here the job-tag switch ("-j") is used to add a unique tag to the job name. In the command template, this tag is available through the marker "%j", and is used to both define the task model ("-m %j") as well as add the tag to the output files ("-o %o/%b-%j").
+
+Once processing finishes, the output directory will contain the output files, including preprocessor output, named as "outdir/inputfilename-GE-preprocessed-xml.gz". To re-use the preprocessor output for the GE task, which is compatible with the EPI and REL tasks, these files are used as input for the EPI and REL classification. The classifications are run with the following commands:
+
+`python batch.py -i outdir -n SLURM --limit 100 -r '.*preprocessed.xml.gz$' -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a-%j -m %j --omitSteps PREPROCESS" -j EPI`
+
+and
+
+`python batch.py -i outdir -n SLURM --limit 100 -r '.*preprocessed.xml.gz$' -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a-%j -m %j --omitSteps PREPROCESS" -j REL`
+
+In these commands, the output directory from the GE classification is used as the input directory. Since a new output directory is not defined, the EPI and REL output files will appear next to the GE output files. The regular expression matches only the preprocessor output, ignoring the numerous other output files for the GE task. When making the first, GE, classification the job tag was useful for marking the output files as belonging to that task. When running multiple classifications for the same input files, the job tag is mandatory. TEES names the jobs according to the input file name + job tag, so if no job tag is defined, TEES couldn't tell which task an input file has been processed for. Finally, since the preprocessor output is of course already preprocessed, the omitSteps argument is used to stop classify.py from rerunning the preprocessor.
