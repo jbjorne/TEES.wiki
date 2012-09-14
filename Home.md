@@ -12,5 +12,6 @@ This wiki is the main center for documentation on the Turku Event Extraction Sys
 ## Appendices
 1. [List of TEES programs](https://github.com/jbjorne/TEES/wiki/Programs)
 1. [Licenses](https://github.com/jbjorne/TEES/wiki/Licenses)
+1. [Releases](https://github.com/jbjorne/TEES/wiki/Releases)
 1. [Authors](https://github.com/jbjorne/TEES/wiki/Authors)
 1. [Publications](https://github.com/jbjorne/TEES/wiki/Publications)
