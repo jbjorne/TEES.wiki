@@ -91,4 +91,4 @@ Many TEES components, such as the [ExampleBuilder](http://jbjorne.github.com/TEE
 
 `parameter1:parameter2=value:parameter4=value1,value2:parameter5`
 
-Parameters are separated by colon signs ":", if a parameter has a value it is defined with an equal sign "=" and multiple values are separated with a comma ",". For some cases, if only a single parameter is defined, the parameter name can be omitted, and only a value or list of values given. For example, for classifier parameters given to _train.py_, `value` and `value1,value2` are equal to `c=value` and `c=value1,value2`.
+Parameters are separated by colon signs ":", if a parameter has a value it is defined with an equal sign "=" and multiple values are separated with a comma ",". For some special cases where only a single parameter is defined, the parameter name can be omitted, and only a value or list of values given. For example, for classifier parameters given to _train.py_, `value` and `value1,value2` are equal to `c=value` and `c=value1,value2`.
