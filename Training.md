@@ -6,7 +6,9 @@ In the command, the -t (task) switch defines the GE11 corpus. Using the task swi
 
 Alternatively, to train TEES for a new corpus, the following command could be used:
 
-`python train.py --trainFile MY_TRAINING_CORPUS.xml --develFile MY_DEVELOPMENT_CORPUS.xml --testFile MY_TEST_CORPUS.xml -o OUTDIR -c REMOTE`
+```
+python train.py --trainFile MY_TRAINING_CORPUS.xml --develFile MY_DEVELOPMENT_CORPUS.xml --testFile MY_TEST_CORPUS.xml -o OUTDIR -c REMOTE
+```
 
 Here the --trainFile, --develFile and --testFile define the learning set, parameter optimization set and performance evaluation sets, respectively. When encountering a new corpus, TEES will attempt to learn suitable training settings from the annotations in the learning and parameter optimization sets. As when using a predefined task setting, all of these values can also be overridden with the command line parameters.
 
