@@ -4,7 +4,8 @@ This wiki is the main center for documentation on the Turku Event Extraction Sys
 
 # New in TEES 2.1!
 
-[Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
+1. [Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
+1. [Precalculated TEES analyses](https://sourceforge.net/projects/tees/files/analyses/) for several corpora
 
 # Documentation
 1. [Quick Start](https://github.com/jbjorne/TEES/wiki/QuickStart)
