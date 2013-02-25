@@ -1,12 +1,18 @@
 Training TEES is done with the program [train.py](http://jbjorne.github.com/TEES/apidoc/TEES.train%27-module.html) which produces a model file that can be used with [classify.py](http://jbjorne.github.com/TEES/apidoc/TEES.classify%27-module.html) to predict events/relations. Before training, it is important to setup TEES with [configure.py](http://jbjorne.github.com/TEES/apidoc/TEES.configure-module.html). Training TEES requires a corpus, divided into a training (train), parameter optimization (devel) and performance testing (test) set. The simplest way to train TEES is to use one of the included corpora. For example, if we wanted to train a model for the GE corpus, we could do it with the following command:
 
-`python train.py -t GE -o OUTDIR -c REMOTE`
+`python train.py -t GE11 -o OUTDIR -c REMOTE`
 
-In the command, the -t (task) switch defines the GE corpus. Using the task switch allows train.py to use many predefined values suitable for that known corpus. All of these values can also be overridden with the command line parameters, but using a defined task is an easy way to get started with building a new model. 
+In the command, the -t (task) switch defines the GE11 corpus. Using the task switch makes train.py to use predefined settings suitable for that known corpus. All of these values can also be overridden with the command line parameters, but using a defined task is an easy way to get started with building a new model.
+
+Alternatively, to train TEES for a new corpus, the following command could be used:
+
+`python train.py --trainFile MY_TRAINING_CORPUS.xml --develFile MY_DEVELOPMENT_CORPUS.xml --testFile MY_TEST_CORPUS.xml -o OUTDIR -c REMOTE`
+
+Here the --trainFile, --develFile and --testFile define the learning set, parameter optimization set and performance evaluation sets, respectively. When encountering a new corpus, TEES will attempt to learn suitable training settings from the annotations in the learning and parameter optimization sets. As when using a predefined task setting, all of these values can also be overridden with the command line parameters.
 
 You always need to define an outdir parameter (-o). This is the directory that train.py will use for its intermediate files, and here you can also find the "log.txt" which records the whole training process. If the model file switches (--develModel and --testModel) are undefined, they will also appear in the output directory. If used, these switches should define the absolute path to the models to be created. If the model name ends with a ".zip" suffix, the model will be a compressed archive, otherwise it will be a directory.
 
-The remote connection switch (-c) allows you to send the time-consuming SVM parameter optimization search to your cluster, enabling fast parallel processing. Remote connections are introduced in the following section.
+The optional remote connection switch (-c) allows you to send the time-consuming SVM parameter optimization search to your cluster, enabling fast parallel processing. Remote connections are introduced in the following section.
 
 Other options for train.py largely depend on whether you are training a single-stage or multi-stage detector. A single stage detector does one round of machine learning, such as EdgeDetector, EntityDetector or ModifierDetector. A multi-stage detector consists of several single-stage detector forming a pipeline, e.g. the EventDetector first detects trigger words with an EntityDetector, then event argumenst with and EdgeDetector and finally builds valid event structures with an UnmergingDetector. The EventDetector can also use a ModifierDetector to predict _negation_ and _speculation_ if these modifiers have been annotated in the training data. The Detector-class to use is determined automatically if the task argument is used, or it can be defined manually, as the command to import a named Detector-class. If a single-stage detector is used, the "example-*" arguments are used for its settings, and if an EventDetector is used, the arguments named with its subcomponents are used.
 
@@ -50,6 +56,6 @@ Both of the above log messages refer to the "EXAMPLES" minor step. To restart tr
 
 ## Templates
 
-In addition to continuing a previously stopped training process, sometimes it is useful to create a new copy of the training directory. For example, you might have a succesfull GE model trained, and you want to preserve the output directory as a template, so that you can later make a modification to code affecting a later stage of the process, and then jump immediately to that point when re-training. This can be done with the --copyFrom switch. For example, if we wanted to rerun the earlier GE training process, using data from the first process, but starting only at the grid search, we could use the command:
+In addition to continuing a previously stopped training process, sometimes it is useful to create a new copy of the training directory. For example, you might have a succesfull GE model trained, and you want to preserve the output directory as a template, so that you can later make a modification to code affecting a later stage of the process, and then jump immediately to that point when re-training. This can be done with the --copyFrom switch. For example, if we wanted to rerun the earlier GE11 training process, using data from the first process, but starting only at the grid search, we could use the command:
 
-`python train.py -t GE -u -m -o NEW_OUTDIR -c REMOTE --step TRAIN=GRID --copyFrom OLD_OUTDIR`
+`python train.py -t GE11 -u -m -o NEW_OUTDIR -c REMOTE --step TRAIN=GRID --copyFrom OLD_OUTDIR`
