@@ -6,7 +6,7 @@ Hopefully this TEES update for its part will also encourage new participants to 
 
 # TEES 2.1 changes
 
-In version 2.1, TEES has been updated for compatibility with the 2013 versions of the BioNLP and DDIExtraction Shared Task file formats. In terms of performance, the system remains largely unchanged from the 2.0 release. While TEES can be used for most challenges in these Shared Tasks, certain features fall outside it's scope, as explained in the relevant task sections.
+In version 2.1, TEES has been updated for compatibility with the 2013 versions of the BioNLP and DDIExtraction Shared Task file formats. In terms of performance, the system remains largely unchanged from the 2.0 release. While TEES can be used for most challenges in these Shared Tasks, certain features fall outside its scope, as explained in the relevant task sections.
 
 A major new feature is automated annotation structure analysis, used to determine training settings for new corpora. With this update, no programming is required anymore to re-train TEES for a new corpus. The system can automatically optimize itself for new annotation schemes when these are represented in the flexible interaction XML file format. For further information on training TEES to a new corpus, please see the [Training](https://github.com/jbjorne/TEES/wiki/Training) wiki page.
 
