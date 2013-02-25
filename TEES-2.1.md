@@ -62,9 +62,9 @@ The system used to produce these analyses is in function almost identical to TEE
 
 ## A word of caution
 
-While TEES has been shown to work on several earlier shared tasks, a new dataset introduces new complexities, and there are no guarantees that the system is producing correct or good quality output. All of these resources are used at your own responsibility, and if possible, you should always use your methods to verify and evaluate the TEES output. TEES has not been optimized for these new tasks, so while the results produced by it can be helpful, they should only be considered and additional resource or starting point.
+While TEES has been shown to work on several earlier shared tasks, a new dataset introduces new complexities, and there are no guarantees that the system is producing correct or good quality output. All of these resources are used at your own responsibility, and if possible, you should always use other methods to verify and evaluate the TEES output. TEES has not been optimized for these new tasks, so while the results produced by it can be helpful, they should only be considered an additional resource or a starting point.
 
 
 ## License terms
 
-TEES is GPL licensed and can be used freely. Use resulting in publications should however be cited, and this page will be later updated on citing TEES 2.1 if used in the current tasks. For more information on the license terms and conditions of TEES and the other programs it utilizes, please see the page [[Licensing]].
+TEES is GPL licensed and can be used freely. Use resulting in publications should be cited, and this page will be later updated with information on citing TEES 2.1 if used in the current tasks. For more information on the license terms and conditions of TEES and the other programs it utilizes, please see the wiki page [Licenses].
