@@ -2,6 +2,10 @@
 
 This wiki is the main center for documentation on the Turku Event Extraction System (TEES), and contains the user guide and background information on the project. For the Python module interface, see the [API documentation](http://jbjorne.github.com/TEES/apidoc/TEES-module.html).
 
+# New in TEES 2.1!
+
+[Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
+
 # Documentation
 1. [Quick Start](https://github.com/jbjorne/TEES/wiki/QuickStart)
 1. [TEES Overview](https://github.com/jbjorne/TEES/wiki/TEES-Overview)
