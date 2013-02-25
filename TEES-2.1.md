@@ -32,7 +32,7 @@ The example below shows an event predicted for the BioNLP'11 GENIA development s
 
 # BioNLP'13 Shared Task
 
-TEES 2.1 is compatible with all BioNLP'13 event and relation extraction tasks. The BB13 task 1 (ontology term assignment) falls outside the current scope of TEES and is thus not directly supported. Even in the supported BB tasks 2 and 3 the majority of relations crosses sentence boundaries, and as TEES does not detect them, performance will be very limited.
+TEES 2.1 is compatible with all BioNLP'13 event and relation extraction tasks. The BB13 subtask 1 (ontology term assignment) falls outside the current scope of TEES and is thus not directly supported. Even in the supported BB13 subtasks 2 and 3 the majority of relations crosses sentence boundaries, and as TEES does not detect them, performance will be very limited.
 
 Performance is hard to estimate due to the complexity of the tasks and lack of official evaluators. In general, TEES performance in terms of F-score should be in the 40-50% range for most tasks, and around 10% for BB. For the GRN task, for which an official evaluator is provided, TEES 2.1 devel set performance is at 47.71% using the Relaxed F-score metric.
 
