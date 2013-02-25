@@ -51,7 +51,7 @@ E1	Positive_regulation:T30 Theme:T2
 X13	E1 umConf neg:10.481994,Positive_regulation:91.959339,Phosphorylation:1.23414,Gene_expression:-17.726275,Regulation:-23.131412,Binding:-24.167135,Entity:-15.250921,Negative_regulation:-1.097466,Transcription:-28.712631,Protein_catabolism:7.255721,Localization:-0.845356	E1:Theme:T2 conf neg:27.421903,Theme:87.191324,Cause:34.394885,ToLoc:-38.10363,Cause---Theme:-4.655489,SiteParent:-24.587815,Site:-49.002859,AtLoc:-32.658392
 ```
 
-## DDIExtraction2013 Shared Task (SemEval task 9)
+# DDIExtraction2013 Shared Task (SemEval task 9)
 
 TEES 2.1 provides a system compatible with the data format of the DDIExtraction2013 Shared Task (SemEval task 9), Task 9.2: Extraction of drug-drug interactions. Analyses provided for this task are TEES drug-drug interaction predictions, BLLIP Penn tree-bank style parses (using the McClosky biomodel), Stanford dependency parses (in the collapsed CC-processed format) and syntactic head offsets for drug entities. Parsing failed for 71 out of the 6976 training sentences, this is normal and is marked by such sentences' parse-elements having an empty "pennstring" attribute.
 
