@@ -39,7 +39,7 @@ Interaction XML is the file format TEES uses for event and relation extraction. 
 ```
 The root node of each interaction XML file is a corpus element. A corpus consists of documents, which can represent spans of text such as abstracts. The main annotation elements in the interaction XML format are entities and interactions. Entities are the named entities (such as proteins) and the interaction triggers (such as verbs), and represent a span of the text with a specific role. Interactions are the relations that exist between the entities, and they can have a direction and a type. The annotation in interaction XML format is a graph: the entities are the nodes, and the interactions are the edges.
 
-The "given" attribute in entities and interactions is used to mark known data that TEES does not predict, but can use to learn from. For example, entities produced by the BANNER named entity recognizer would be given entities for TEES. The "given" attribute was called "isName" in TEES versions prior to 2.1 and limited only to entity-elements. While it can currently be defined also for interactions, it is not yet supported in edge detection.
+The "given" attribute in entities and interactions is used to mark known data that TEES does not predict, but can use to learn from. For example, entities produced by the BANNER named entity recognizer would be given entities for TEES. The "given" attribute was called "isName" in TEES versions prior to 2.1 and was limited only to entity elements. While it can currently be defined also for interactions, it is not yet supported in edge detection.
 
 # Interactions as relations and event arguments
 
@@ -52,3 +52,9 @@ Interaction elements that represent event arguments must have the attribute "eve
 # Supporting analyses
 
 Each sentence can contain an analyses-element which stores supporting information for event/relation extraction, such as automatically generated parses. Most elements have an id-attribute which should be unique for that element within its scope. To ensure uniqueness, when TEES needs to automatically generate these ids, it uses a nested hierarchical id scheme which also allows e.g. grepping of the XML document for a specific level of items of interest. For users already familiar with interaction XML, the main change in TEES 2.0 is that for character offsets the end of the span is the index immediately after its last character, a common convention in programming languages such as Python and Java (in earlier versions of TEES the end of the span was the index of the last character in the span).
+
+The _tokenization_ element defines the word tokens in a sentence and is usually produced by a parser. The token elements must have a continuous span. The tokenization used by TEES is defined by the chosen parse-element's "tokenizer" attribute.
+
+The _parse_ element contains both the Penn tree-style parse (e.g. from BLLIP) and the dependency parse (e.g. from the Stanford Parser). The Penn tree is stored in the "pennstring" attribute and is also expanded into a set of _phrase_ elements. The dependency parse is represented by a set of _depedency_ elements, directed edges connecting the tokens.
+
+The tokenization, Penn tree-style parse and dependency parse can be exported into flat files (of formats corresponding to those used in the BioNLP Shared Task) with the ExportParse.py program located in the Utils/InteractionXML directory of TEES. The parser tool wrappers in the Tools directory can insert parse information in these formats to an interaction XML file.
