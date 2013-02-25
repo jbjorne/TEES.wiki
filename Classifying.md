@@ -8,9 +8,9 @@ Once TEES has been setup with [configure.py](http://jbjorne.github.com/TEES/apid
 
 Classification is very simple with a builtin model. To predict events corresponding to the BioNLP'11 GENIA task for some text, classify.py would be called with the following arguments
 
-`python classify.py -i INPUT -m GE -o OUTPUT`
+`python classify.py -i INPUT -m GE11 -o OUTPUT`
 
-where "GE" refers to the builtin "GE-test" model. TEES will try to determine if preprocessing is needed, and if it is, will use the preprocessing pipeline to prepare the required analyses for GE-type event extraction. The output will consist of several files, being usually at least a log file "OUTPUT-log.txt" and an interaction XML file "OUTPUT-pred.xml.gz". If preprocessing was needed, there is also a preprocessor output file "OUTPUT-preprocessed.xml.gz" and if the model is for one of the BioNLP Shared Tasks, a Shared Task format file "OUTPUT-events.tar.gz". If intermediate files need to be saved, a directory for these can be defined with the workdir argument "-w".
+where "GE11" refers to the builtin "GE11-test" model. TEES will try to determine if preprocessing is needed, and if it is, will use the preprocessing pipeline to prepare the required analyses for GE11-type event extraction. The output will consist of several files, being usually at least a log file "OUTPUT-log.txt" and an interaction XML file "OUTPUT-pred.xml.gz". If preprocessing was needed, there is also a preprocessor output file "OUTPUT-preprocessed.xml.gz" and if the model is for one of the BioNLP Shared Tasks, a Shared Task format file "OUTPUT-events.tar.gz". If intermediate files need to be saved, a directory for these can be defined with the workdir argument "-w".
 
 Normally preprocessing is disabled only when classifying a built-in corpus file. If your input is already parsed (or whatever the model file requires) preprocessing can be omitted with the argument
 
@@ -39,11 +39,11 @@ The following table lists the models provided with TEES 2.0. They can be used wi
 
 (b) GENIA results are _Approximate Span/Approximate Recursive_ criterion F-scores for tasks 1/2/3. The task 2 _Approximate Span/Approximate Recursive_ F-score, used in the Shared Task, is not provided by the current online evaluation system and is thus unavailable for the test set.
 
-(c) In the DDI and BI tasks given named entities include entity types other than "Protein" that cannot be detected with BANNER. For these tasks there are additional, experimental _DDI-FULL_ and _BI-FULL_ models which enable DDI and BI relation extraction from unannotated text.
+(c) In the DDI11 and BI11 tasks given named entities include entity types other than "Protein" that cannot be detected with BANNER. For these tasks there are additional, experimental _DDI11-FULL_ and _BI11-FULL_ models which enable DDI11 and BI11 relation extraction from unannotated text.
 
 # Batch Processing
 
-TEES can be used to process large amounts of data and has been successfully used to extract events for GE, EPI and REL tasks from all PubMed abstracts and all PMC full text articles. The resulting event dataset can be used through the [EVEX database](http://www.evexdb.org/). TEES 2.0 includes the batch system used for this large scale text mining, enabling the same approach to be used by other researchers.
+TEES can be used to process large amounts of data and has been successfully used to extract events for GE11, EPI11 and REL11 tasks from all PubMed abstracts and all PMC full text articles. The resulting event dataset can be used through the [EVEX database](http://www.evexdb.org/). TEES 2.0 includes the batch system used for this large scale text mining, enabling the same approach to be used by other researchers.
 
 The batch processing tool _batch.py_ is a simple program that walks a tree of input files and launches processes for those matching defined criteria. It is not specifically tied to any TEES program, but will most commonly be used with _classify.py_ for large scale text mining. In such work, it is recommended to divide the input data into small, manageable batches (e.g. the size of a BioNLP'11 training set would be good for many systems) and then parallelize the processing in a cluster environment. After such an input tree is constructed, _batch.py_ can automate the rest of the processing.
 
@@ -89,7 +89,7 @@ dir1 .................................. outdir
 
 In this case, the batch processing command would be of the form:
 
-`python batch.py -i /dir1 -o /outdir -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %o/%b -m GE"`
+`python batch.py -i /dir1 -o /outdir -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %o/%b -m GE11"`
 
 When using a separate output directory, _classify.py_ is given an output argument of "%o/%b" which gets expanded to the current output directory plus the input file name, leading to the mirrored directory structure shown above.
 
@@ -97,16 +97,16 @@ When using a separate output directory, _classify.py_ is given an output argumen
 
 Sometimes multiple tasks need to be predicted for the same input files. In case these tasks use the same preprocessing settings, a lot of time can be saved by re-using the preprocessor output. For example, it might be necessary to predict also the EPI and REL tasks for the example used in the previous section. First, the GE task is predicted, and the output is directed into a new directory.
 
-`python batch.py -i /dir1 -o /outdir -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %o/%b-%j -m %j" -j GE`
+`python batch.py -i /dir1 -o /outdir -r '.*input[1-3]*.tar.gz$' -n SLURM --limit 100 -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %o/%b-%j -m %j" -j GE11`
 
 Here the job-tag switch ("-j") is used to add a unique tag to the job name. In the command template, this tag is available through the marker "%j", and is used to both define the task model ("-m %j") as well as add the tag to the output files ("-o %o/%b-%j").
 
-Once processing finishes, the output directory will contain the output files, including preprocessor output, named as "outdir/inputfilename-GE-preprocessed-xml.gz". To re-use the preprocessor output for the GE task, which is compatible with the EPI and REL tasks, these files are used as input for the EPI and REL classification. The classifications are run with the following commands:
+Once processing finishes, the output directory will contain the output files, including preprocessor output, named as "outdir/inputfilename-GE11-preprocessed-xml.gz". To re-use the preprocessor output for the GE11 task, which is compatible with the EPI11 and REL11 tasks, these files are used as input for the EPI11 and REL11 classification. The classifications are run with the following commands:
 
-`python batch.py -i outdir -n SLURM --limit 100 -r '.*preprocessed.xml.gz$' -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a-%j -m %j --omitSteps PREPROCESS" -j EPI`
+`python batch.py -i outdir -n SLURM --limit 100 -r '.*preprocessed.xml.gz$' -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a-%j -m %j --omitSteps PREPROCESS" -j EPI11`
 
 and
 
-`python batch.py -i outdir -n SLURM --limit 100 -r '.*preprocessed.xml.gz$' -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a-%j -m %j --omitSteps PREPROCESS" -j REL`
+`python batch.py -i outdir -n SLURM --limit 100 -r '.*preprocessed.xml.gz$' -c "python /ABSPATH_TO_TEES/classify.py -i %a -o %a-%j -m %j --omitSteps PREPROCESS" -j REL11`
 
-In these commands, the output directory from the GE classification is used as the input directory. Since a new output directory is not defined, the EPI and REL output files will appear next to the GE output files. The regular expression matches only the preprocessor output, ignoring the numerous other output files for the GE task. When making the first, GE, classification the job tag was useful for marking the output files as belonging to that task. When running multiple classifications for the same input files, the job tag is mandatory. TEES names the jobs according to the input file name + job tag, so if no job tag is defined, TEES couldn't tell which task an input file has been processed for. Finally, since the preprocessor output is of course already preprocessed, the omitSteps argument is used to stop classify.py from rerunning the preprocessor.
+In these commands, the output directory from the GE11 classification is used as the input directory. Since a new output directory is not defined, the EPI11 and REL11 output files will appear next to the GE11 output files. The regular expression matches only the preprocessor output, ignoring the numerous other output files for the GE11 task. When making the first, GE11, classification the job tag was useful for marking the output files as belonging to that task. When running multiple classifications for the same input files, the job tag is mandatory. TEES names the jobs according to the input file name + job tag, so if no job tag is defined, TEES couldn't tell which task an input file has been processed for. Finally, since the preprocessor output is of course already preprocessed, the omitSteps argument is used to stop classify.py from rerunning the preprocessor.
