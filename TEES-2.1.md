@@ -1,0 +1,60 @@
+TEES 2.1 is a compatibility update that adds support for the new features and data formats of the BioNLP'13 and DDIExtraction2013 Shared Tasks. It also introduces automated annotation scheme learning, enabling TEES to be adapted to new corpora with no additional programming.
+
+The 2.1 update can be downloaded from the downloads page or the repository, and the new datasets and models installed with the normal configure.py installation program. This page contains instructions and caveats on using TEES when participating in the BioNLP'13 and DDIExtraction2013 tasks. It is also possible to simply use TEES analyses without running the program: pre-calculated analyses are available for most of the BioNLP'13 tasks as well as the DDIExtraction2013 task from https://sourceforge.net/projects/tees/files/.
+
+Hopefully this TEES update for its part will also encourage new participants to try these interesting Shared Tasks. TEES can for example be used as a basis for a new event extraction system, to automate intermediate tasks allowing you to focus on your core research interests or as an additional predicted dataset usable for system combination. System combination has been shown to improve performance by several percentage points (cite Kano) and in the BioNLP'11 Shared Task the winning entry in the GE category used the combined output from two systems.
+
+
+===== TEES 2.1 changes =====
+
+In version 2.1, TEES has been updated for compatibility with the 2013 versions of the BioNLP and DDIExtraction Shared Task file formats. In terms of performance, the system remains largely unchanged from the 2.0 release. While TEES can be used for most challenges in these Shared Tasks, certain features fall outside it's scope, as explained in the relevant task sections.
+
+A major new feature is automated annotation structure analysis, used to determine training settings for new corpora. With this update, no programming is required anymore to re-train TEES to a new corpus. The system can automatically optimize itself for new annotation schemes, as long as these can be represented in the flexible interaction XML file format. For further information on training TEES to a new corpus, please see the [[Training]] wiki page.
+
+In earlier version of TEES, while the edge example builder could process any corpus, it was inefficient on new corpora, unless example generation filtering rules were defined by inheriting a new EdgeExampleBuilder-class. In TEES 2.1, optimal edge example filtering rules are determined automatically based on the annotation scheme analysis, so no programming is needed to efficiently use the system on a novel corpus.
+
+In TEES 2.0, the event unmerging system was specific for the BioNLP'11 corpora. In TEES 2.1, the annotation scheme analysis is used to define task-specific unmerging settings, so the system can be directly used on new event-corpora.
+
+Task 2 (the Site-arguments) were processed by TEES in the 2011 Shared Task in different ways depending on the task. In the current update, Site-argument representation has been unified, so that Site-arguments are treated identically with other event arguments, as outgoing interactions of the event trigger node. Additional "SiteParent" relations are generated to link "Entity" and "Protein" type entities, and when converting to the BioNLP Shared Task file format, these relations are used to link Sites to core arguments in ambiguous cases.
+
+
+===== Confidence scores =====
+
+TEES predictions come from SVM-classifications, so they also have an estimate of certainty, or a confidence score. TEES produces these confidence scores for predicted entities (named entities and trigger words), interactions (relations and event arguments) and unmerging (an overall event confidence score). These are stored in both the interaction XML as well as the BioNLP Shared Task format output, with "conf" denoting entity or interaction confidence and "umConf" the unmerging confidence.
+
+For each prediction, confidence scores are listed for all potential classes ("neg" is always the negative class). The element's confidence is the highest value in the list. It's important to note that this is not necessarily the value of the element's class, as TEES uses merged classes to predict overlapping elements. So, for a predicted "Phosphorylation" trigger, the confidence score can for example be the value given to the merged "Phosphorylation---Regulation" class.
+
+
+
+
+===== BioNLP'13 Shared Task =====
+
+TEES 2.1 is compatible with all BioNLP'13 event and relation extraction tasks. The BB13 task 1 (ontology term assignment) falls outside the current scope of TEES and is thus not directly supported. Even in the supported BB tasks 2 and 3 the majority of relations cross sentence boundaries, and as TEES does not detect them, performance will be very limited.
+
+Performance is hard to estimate due to the complexity of the tasks and lack of official evaluators. In general, TEES performance in terms of F-score should be in the 40-50% range for most tasks, and around 10% for BB. For the GRN task, for which an official evaluator is provided, TEES 2.1 devel set performance is at 47.71% using the Relaxed F-score metric.
+
+The BioNLP'13 file format introduces several new aspects. TEES 2.1 has been updated to survive disjoint entities (entities with discontinuous character offsets) but as TEES represents entities with a single syntactic head token these do not have much impact on the system. In GE13, relations can occur between entities, but TEES processes only relations linking named entities and triggers.
+
+=== Confidence scores in the files ===
+
+The trigger and event confidence scores are saved in the a1/a2-format output files. The file format produced by TEES is identical to the official BioNLP'13 format, with the addition of a new X-annotation type for arbitrary extended data. As with other a1/a2 annotations, the X lines can appear in an arbitrary order and as with the modifier lines, the number after the X must be unique but is not meaningful. The X lines contain a list of tab-separated triplets, where a single space separates the //element identifier//, //variable name// and //variable value//. The element identifier can be either a T or E annotation id, or in the case of event arguments, an E-id catenated with a period to the event argument definition. An arbitrary number of data elements can be stored in one X-line, in the TEES output the confidence scores are grouped by trigger and event.
+
+
+
+===== DDIExtraction2013 Shared Task (SemEval task 9) =====
+
+TEES 2.1 provides a system compatible with the data format of the DDIExtraction2013 Shared Task (SemEval task 9), Task 9.2: Extraction of drug-drug interactions. Analyses provided for this task are TEES drug-drug interaction predictions, BLLIP Penn tree-bank style parses (using the McClosky biomodel), Stanford dependency parses (in the collapsed CC-processed format) and syntactic head offsets for drug entities. Parsing failed for 71 out of the 6976 training sentences, this is normal and is marked by such sentences' parse-elements having an empty "pennstring" attribute.
+
+All of these analyses are available in the interaction XML file DDI13-train-analyses-120224.xml.gz. The DDI13 documents have been catenated into a single corpus. Document, sentence and entity identifiers remain unchanged, and original file names are also marked in the source-attributes of the document elements. Predicted interaction identifiers are not comparable to original gold interaction identifiers, so interactions should be compared by "e1" and "e2" attributes. The output from TEES 2.1 is in an updated version of the interaction XML format, but the differences to the official DDI13 format are minimal. Namely, ddi-elements are interaction-elements and disjoint character offsets (offsets with gaps in the span) use a comma as a span separator instead of a semicolon.
+
+The system used to produce these analyses is in function almost identical to TEES 2.0 (the system used to produce the University of Turku entry in the 2011 DDI Shared Task). It should be noted that MetaMap features are not used this time, thresholding is not used due to multiclass classification and that no further optimization towards the specifics of the 2013 Shared Task have been done.
+
+
+===== A word of caution =====
+
+While TEES has been shown to work on several earlier shared tasks, a new dataset introduces new complexities, and there are no guarantees that the system is producing correct or good quality output. All of these resources are used at your own responsibility, and if possible, you should always use your methods to verify and evaluate the TEES output. TEES has not been optimized for these new tasks, so while the results produced by it can be helpful, they should only be considered and additional resource or starting point.
+
+
+===== License terms =====
+
+TEES is GPL licensed and can be used freely. Use resulting in publications should however be cited, and this page will be later updated on citing TEES 2.1 if used in the current tasks. For more information on the license terms and conditions of TEES and the other programs it utilizes, please see the page [[Licensing]].
