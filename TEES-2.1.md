@@ -8,7 +8,7 @@ Hopefully this TEES update for its part will also encourage new participants to 
 
 In version 2.1, TEES has been updated for compatibility with the 2013 versions of the BioNLP and DDIExtraction Shared Task file formats. In terms of performance, the system remains largely unchanged from the 2.0 release. While TEES can be used for most challenges in these Shared Tasks, certain features fall outside it's scope, as explained in the relevant task sections.
 
-A major new feature is automated annotation structure analysis, used to determine training settings for new corpora. With this update, no programming is required anymore to re-train TEES for a new corpus. The system can automatically optimize itself for new annotation schemes when these are represented in the flexible interaction XML file format. For further information on training TEES to a new corpus, please see the [Training] wiki page.
+A major new feature is automated annotation structure analysis, used to determine training settings for new corpora. With this update, no programming is required anymore to re-train TEES for a new corpus. The system can automatically optimize itself for new annotation schemes when these are represented in the flexible interaction XML file format. For further information on training TEES to a new corpus, please see the [Training](https://github.com/jbjorne/TEES/wiki/Training) wiki page.
 
 In earlier version of TEES, while the edge example builder could process any corpus, it was inefficient on new corpora, unless example generation filtering rules were defined by inheriting a new EdgeExampleBuilder-class. In TEES 2.1, optimal edge example filtering rules are determined automatically based on the annotation scheme analysis, so no programming is needed to efficiently use the system on a novel corpus.
 
@@ -60,11 +60,11 @@ All of these analyses are available in the interaction XML file DDI13-train-anal
 The system used to produce these analyses is in function almost identical to TEES 2.0 (the system used to produce the University of Turku entry in the 2011 DDI Shared Task). It should be noted that MetaMap features are not used this time, thresholding is not used due to multiclass classification and that no further optimization towards the specifics of the 2013 Shared Task have been done.
 
 
-## A word of caution
+# A word of caution
 
 While TEES has been shown to work on several earlier shared tasks, a new dataset introduces new complexities, and there are no guarantees that the system is producing correct or good quality output. All of these resources are used at your own responsibility, and if possible, you should always use other methods to verify and evaluate the TEES output. TEES has not been optimized for these new tasks, so while the results produced by it can be helpful, they should only be considered an additional resource or a starting point.
 
 
-## License terms
+# License terms
 
-TEES is GPL licensed and can be used freely. Use resulting in publications should be cited, and this page will be later updated with information on citing TEES 2.1 if used in the current tasks. For more information on the license terms and conditions of TEES and the other programs it utilizes, please see the wiki page [Licenses].
+TEES is GPL licensed and can be used freely. Use resulting in publications should be cited, and this page will be later updated with information on citing TEES 2.1 if used in the current tasks. For more information on the license terms and conditions of TEES and the other programs it utilizes, please see the wiki page [Licenses](https://github.com/jbjorne/TEES/wiki/Licenses).
