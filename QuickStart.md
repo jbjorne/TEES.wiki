@@ -1,4 +1,4 @@
-To get started with TEES, download the [latest stable release](https://github.com/jbjorne/TEES/downloads) or the [current version](https://github.com/jbjorne/TEES) from the repository. After downloading, TEES can optionally be installed as a module using "setup.py", but this is not required, and the program can simply be used from the unpacked archive.
+To get started with TEES, download the [latest stable release](http://sourceforge.net/projects/tees/files) or the [current version](https://github.com/jbjorne/TEES) from the repository. After downloading, TEES can optionally be installed as a module using "setup.py", but this is not required, and the program can simply be used from the unpacked archive.
 
 However, before using TEES the external programs and datafiles need to be installed using the interactive configuration tool _configure.py_, located in the package root directory. 
 
