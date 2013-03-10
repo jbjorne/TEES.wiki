@@ -14,7 +14,7 @@ This wiki is the main center for documentation on the Turku Event Extraction Sys
 1. [Classifying and Batch Processing](https://github.com/jbjorne/TEES/wiki/Classifying)
 1. [Training, Remote Connections and Process Control](https://github.com/jbjorne/TEES/wiki/Training)
 
-## Advance Topics
+## Advanced Topics
 1. [Building SVM Examples](https://github.com/jbjorne/TEES/wiki/Building-SVM-Examples)
 1. [Extending TEES](https://github.com/jbjorne/TEES/wiki/Extending-TEES)
 
