@@ -1,0 +1,3 @@
+Most TEES components can be used also outside the main classify/train interface. One such component is the ExampleBuilder, the class used to convert Interaction XML into machine learning examples and feature vectors. Using an ExampleBuilder alone can be helpful when TEES feature vectors are to be used as part of an external system.
+
+The ExampleBuilder is the base class for specialized example builders, such as the EntityExampleBuilder and the EdgeExampleBuilder. All of the classes derived from ExampleBuilder can be called independently via the ExampleBuilders/ExampleBuilder.py interface. For example, to produce edge examples for a given interaction XML file, the following command can be used:
