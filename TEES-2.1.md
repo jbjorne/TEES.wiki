@@ -1,3 +1,8 @@
+**Updates**
+* Mar 7th 2013: Test set analyses are available for registered DDIExtraction 2013 participants. For more information, see the [announcement](https://groups.google.com/forum/?fromgroups=#!topic/ddiextraction_semeval/6JXtbcwrQ0g[1-25-false]).
+
+***
+
 TEES 2.1 is a compatibility update that adds support for the new features and data formats of the [BioNLP'13](http://2013.bionlp-st.org/) and [DDIExtraction 2013](http://www.cs.york.ac.uk/semeval-2013/task9/) Shared Tasks. It also introduces automated annotation scheme learning, enabling TEES to be adapted to new corpora with no additional programming.
 
 The 2.1 update can be downloaded from the [downloads page](https://sourceforge.net/projects/tees/files) or the repository, and the new datasets and models installed with the normal configure.py installation program. This page contains instructions and caveats on using TEES when participating in the BioNLP'13 and DDIExtraction 2013 tasks. It is also possible to simply use TEES analyses without running the program: pre-calculated analyses are available for most of the BioNLP'13 tasks as well as the DDIExtraction 2013 task from https://sourceforge.net/projects/tees/files/analyses/. Corresponding analyses for the test sets will be provided once they become available.
