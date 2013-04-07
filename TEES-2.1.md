@@ -1,4 +1,6 @@
 **Updates**
+* Apr 7th 2013: If you used TEES or TEES precalculated analyses for the DDIExtraction 2013 task please check this page for updated information on citing before submitting your camera ready paper.
+* Apr 7th 2013: BioNLP'13 test set analyses will be provided shortly after all test sets become available.
 * Mar 7th 2013: Test set analyses are available for registered DDIExtraction 2013 participants. For more information, see the [announcement](https://groups.google.com/forum/?fromgroups=#!topic/ddiextraction_semeval/6JXtbcwrQ0g[1-25-false]).
 
 ***
