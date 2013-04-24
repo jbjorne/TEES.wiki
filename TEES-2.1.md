@@ -1,4 +1,13 @@
 **Updates**
+* Apr 24th 2013: When citing TEES in the DDIExtraction 2013 task, please use the reference shown below. Please also note that if you ran TEES yourself, you may need to cite the programs it utilizes. For further information please see the page on [licenses](https://github.com/jbjorne/TEES/wiki/Licenses).
+```
+@inproceedings{bjorne2013ddi,
+  title={UTurku: Drug Name Entity Detection and Drug-drug Interaction Extraction Using SVM Classification and Domain Knowledge},
+  author={Bj\"{o}rne, J. and Kaewphan, S. and Salakoski, T.},
+  booktitle={Proceedings of the 7th International Workshop on Semantic Evaluation (SemEval 2013)},
+  year={2013}
+}
+```
 * Apr 15th 2013: Please do not use TEES for predicting the GRN13 task as the GRN13 task does not follow the [common BioNLP'13 Shared Task file format](https://sites.google.com/site/bionlpst2013/file-formats) where event triggers and events have the same type, resulting in loss of type information in TEES predictions. Apologies for not noticing this earlier, and therefore not being able to provide a working model for this task in time. Time permitting, updated results may be provided tomorrow.
 * Apr 13th 2013: TEES has been updated to version 2.1.1, including support for processing the BioNLP'13 test sets. Precalculated analyses for the test sets can also be [downloaded](http://sourceforge.net/projects/tees/files/analyses/BioNLP13-test-analyses-130410.tar.gz/download).
 * Apr 7th 2013: If you used TEES or TEES precalculated analyses for the DDIExtraction 2013 task please check this page for updated information on citing before submitting your camera ready paper.
