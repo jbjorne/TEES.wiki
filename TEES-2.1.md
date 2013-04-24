@@ -2,7 +2,7 @@
 * Apr 24th 2013: When citing TEES in the DDIExtraction 2013 task, please use the reference shown below. Please also note that if you ran TEES yourself, you may need to cite the programs it utilizes. For further information please see the page on [licenses](https://github.com/jbjorne/TEES/wiki/Licenses).
 ```
 @inproceedings{bjorne2013ddi,
-  title={UTurku: Drug Name Entity Detection and Drug-drug Interaction Extraction Using SVM Classification and Domain Knowledge},
+  title={UTurku: Drug Named Entity Detection and Drug-drug Interaction Extraction Using SVM Classification and Domain Knowledge},
   author={Bj\"{o}rne, J. and Kaewphan, S. and Salakoski, T.},
   booktitle={Proceedings of the 7th International Workshop on Semantic Evaluation (SemEval 2013)},
   year={2013}
