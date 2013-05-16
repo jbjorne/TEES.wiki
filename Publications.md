@@ -1,5 +1,8 @@
 This page lists the scientific publications describing the development and use of TEES. If you have made an article that uses TEES, feel free to add it here. The primary articles describing how TEES works are marked with a (!) sign.
 
+### 2013
+ * Sofie Van Landeghem, Jari Björne, Chih-Hsuan Wei, Kai Hakala, Sampo Pyysalo, Sophia Ananiadou, Hung-Yu Kao, Zhiyong Lu, Tapio Salakoski, Yves Van de Peer and Filip Ginter. Large-scale event extraction from literature with multi-level gene normalization. PloS one, volume 8, issue 4, 2013. [HTML](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0055814)
+
 ### 2012
  * Jari Björne, Sofie Van Landeghem, Sampo Pyysalo, Tomoko Ohta, Filip Ginter, Yves Van de Peer, Sofia Ananiadou and Tapio Salakoski, PubMed-Scale Event Extraction for Post-Translational Modifications, Epigenetics and Protein Structural Relations. Proceedings of BioNLP 2012, pages 82-90, 2012. [PDF](http://aclweb.org/anthology-new/W/W12/W12-2410.pdf)
  * Jari Björne, Filip Ginter and Tapio Salakoski, University of Turku in the BioNLP'11 Shared Task. BMC Bioinformatics 2012, 13(Suppl 11):S4 [PDF](http://www.biomedcentral.com/content/pdf/1471-2105-13-S11-S4.pdf)
