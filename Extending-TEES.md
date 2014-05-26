@@ -17,12 +17,12 @@ class MyDetector(EdgeDetector):
 
 Here a new class is inherited from _EdgeDetector_, which is one of the _SingleStageDetector_ classes. The default example builder is replaced with _MyEdgeExampleBuilder_, a new class for constructing custom edge examples.
 
-# Writing an ExampleBuilder
+## Writing an ExampleBuilder
 
 In this example we assume that the _MyEdgeExampleBuilder_ class builds edge examples similar to the original _EdgeExampleBuilder_, so the rest of the _MyDetector_ components can stay as is. If the new examples are going to differ radically from existing ones, you may need to write a new ExampleWriter too. To see how example generation works and how to e.g. add new features, please look at the _buildExample_ method of the relevant ExampleBuilder class.
 
 The FeatureBuilder classes (located in the ExampleBuilders.FeatureBuilders module) contain reusable code for feature generation, and can make writing a new ExampleBuilder easier, but you don't have to use them.
 
-# Using extended TEES
+## Using the extended TEES
 
 To use the new detector, the _train.py_ program can be told to use it with the "--detector" command line parameter. In this example, the "--detector MyDetector" setting would be used, assuming the new _MyDetector_ class is located in the _Detectors_ module.
