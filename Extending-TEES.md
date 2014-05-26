@@ -26,3 +26,9 @@ The FeatureBuilder classes (located in the ExampleBuilders.FeatureBuilders modul
 ## Using the extended TEES
 
 To use the new detector, the _train.py_ program can be told to use it with the "--detector" command line parameter. In this example, the "--detector MyDetector" setting would be used, assuming the new _MyDetector_ class is located in the _Detectors_ module.
+
+# Extending the Preprocessor
+
+To use a new external tool with TEES, a new step can be added to the Preprocessor. In Detectors.Preprocessor the getDefaultSteps method shows how to add preprocessing steps. These steps are simply functions, which receive an interaction XML and return it after modification.
+
+In the Tools module are several examples of external programs, wrapped in Python to be used as part of the TEES preprocessing pipeline.
