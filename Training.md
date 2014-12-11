@@ -1,6 +1,6 @@
 Training TEES is done with the program [train.py](http://jbjorne.github.com/TEES/apidoc/TEES.train%27-module.html) which produces a model file that can be used with [classify.py](http://jbjorne.github.com/TEES/apidoc/TEES.classify%27-module.html) to predict events/relations. Before training, it is important to setup TEES with [configure.py](http://jbjorne.github.com/TEES/apidoc/TEES.configure-module.html). Training TEES requires a corpus, divided into a training (train), parameter optimization (devel) and performance testing (test) set. The simplest way to train TEES is to use one of the included corpora. For example, if we wanted to train a model for the GE corpus, we could do it with the following command:
 
-`python train.py -t GE11 -o OUTDIR -c REMOTE`
+`python train.py -t GE11 -o [OUTDIR] -c [REMOTE]`
 
 In the command, the -t (task) switch defines the GE11 corpus. Using the task switch makes train.py to use predefined settings suitable for that known corpus. All of these values can also be overridden with the command line parameters, but using a defined task is an easy way to get started with building a new model.
 
