@@ -6,11 +6,11 @@ However, before using TEES the external programs and datafiles need to be instal
 
 After TEES had been configured, you can predict events or relations for text with _classify.py_. Using the "-m" (model) switch, you can select one of the pre-computed models ([listed here](https://github.com/jbjorne/TEES/wiki/Classifying#wiki-models)). For example, to run TEES prediction for the BioNLP 2011 GENIA development corpus, use:
 
-`python classify.py -m GE11-devel -i GE11-devel -o OUTSTEM`
+`python classify.py -m GE11-devel -i GE11-devel -o [OUTSTEM]`
  
 where "OUTSTEM" is the output file stem. To try TEES on unannotated text, you can give "classify.py" a PubMed citation id, such as:
 
-`python classify.py -m GE11 -i 9668063 -o OUTSTEM`
+`python classify.py -m GE11 -i 9668063 -o [OUTSTEM]`
   
 TEES will download the abstract and use the integrated preprocessing pipeline to split the text into sentences (with the [GENIA Sentence Splitter](http://www.nactem.ac.uk/y-matsu/geniass/)), detect named entities (with [BANNER](http://banner.sourceforge.net/)) and parse the text (with [BLLIP Parser using David McClosky's biomodel](http://bllip.cs.brown.edu/resources.shtml) and [Stanford format conversion](http://nlp.stanford.edu/software/lex-parser.shtml)), after which events are detected from the document.
 
