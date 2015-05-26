@@ -1,10 +1,11 @@
 TEES is a free and open source program licensed under the [GNU General Public License](http://www.gnu.org/copyleft/gpl.html). TEES integrates also a small number of external libraries, compatible with GPL terms, mostly included at Utils/Libraries. Information on their authors and licenses is in their Python source code files. If TEES is used in a publication, the following book should be cited.
 
 ```
-@article{bjorne2014biomedical,
+@phdthesis{bjorne2014biomedical,
   title={Biomedical Event Extraction with Machine Learning},
-  author={Bj{\"o}rne, Jari and others},
+  author={Bj{\"o}rne, Jari},
   year={2014},
+  school={University of Turku},
   publisher={TUCS Dissertations}
 }
 ```
