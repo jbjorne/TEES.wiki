@@ -1,16 +1,11 @@
-TEES is a free and open source program licensed under the [GNU General Public License](http://www.gnu.org/copyleft/gpl.html). TEES integrates also a small number of external libraries, compatible with GPL terms, mostly included at Utils/Libraries. Information on their authors and licenses is in their Python source code files. If TEES is used in a publication, the following article should be cited.
+TEES is a free and open source program licensed under the [GNU General Public License](http://www.gnu.org/copyleft/gpl.html). TEES integrates also a small number of external libraries, compatible with GPL terms, mostly included at Utils/Libraries. Information on their authors and licenses is in their Python source code files. If TEES is used in a publication, the following book should be cited.
 
 ```
-@InProceedings{bjorne-salakoski:2011:BioNLP-ST,
-  author    = {Bj\"{o}rne, Jari  and  Salakoski, Tapio},
-  title     = {Generalizing Biomedical Event Extraction},
-  booktitle = {Proceedings of BioNLP Shared Task 2011 Workshop},
-  month     = {June},
-  year      = {2011},
-  address   = {Portland, Oregon, USA},
-  publisher = {Association for Computational Linguistics},
-  pages     = {183--191},
-  url       = {http://www.aclweb.org/anthology/W11-1828}
+@article{bjorne2014biomedical,
+  title={Biomedical Event Extraction with Machine Learning},
+  author={Bj{\"o}rne, Jari and others},
+  year={2014},
+  publisher={TUCS Dissertations}
 }
 ```
 
