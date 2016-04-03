@@ -41,12 +41,25 @@ As with example generation, also classification can be customized. In the case o
 The classifier parameters by default use the SVM-MultiClass classifier. A typical example of "--exampleParams" would be "c=5000,10000,20000,50000,100000", a grid search for the best regularization parameter. However, classifier parameters can be used to apply a different classifier. The classifiers available in TEES are:
 
 | Classifier | Purpose |
-| Classifiers.SVMMultiClassClassifier | The default support vector machine classifier |
-| Classifiers.ScikitClassifier | An interface to the scikit-learn library |
-| Classifiers.AllTrueClassifier | A dummy classifier that always predicts the positive class. For testing of binary classifications |
-| Classifiers.AllCorrectClassifier | A dummy classifier that always predicts the correct, gold answer. For testing of classification pipelines.
+| --- | --- |
+| SVMMultiClassClassifier | The default support vector machine classifier |
+| ScikitClassifier | An interface to the scikit-learn library |
+| AllTrueClassifier | A dummy classifier that always predicts the positive class. For testing of binary classifications |
+| AllCorrectClassifier | A dummy classifier that always predicts the correct, gold answer. For testing of classification pipelines.
 
-### Classifier options
+### Using scikit-learn Classifiers
+
+Of the alternative classifiers, the ScikitClassifier is probably of the most interest. It enables the use of any scikit-learn classifier with TEES. In order to use scikit-learn it must be installed on the system. To use e.g. the scikit-learn SVC classifier with a single example builder, the following parameters can be used:
+
+`--exampleParams TEES.classifier=ScikitClassifier:scikit=svm.SVC:C=10,20,50,80,100,120,150,200,500,1000:probability`
+
+Here the "TEES.classifier" parameter imports the ScikitClassifier from the Classifiers subdirectory. The "scikit" parameter in turn imports the "SVC" classifier from the scikit-learn module "svm". Finally, the "C" and "probability" parameters are passed on to the scikit-learn classifier object. The "C" parameter has multiple values, so a parameter grid search is performed. The "probability" parameter is given no explicit value, so it defaults to True. By using the "probability" setting confidence estimates are generated for the predicted elements, just like with the SVMMultiClassClassifier.
+
+All scikit-learn classifiers that support sparse feature vectors should be usable with TEES. As another example, to use the RandomForestClassifier, the following parameters can be used:
+
+`TEES.classifier=ScikitClassifier:scikit=ensemble.RandomForestClassifier:n_estimators=5,10,50,100`
+
+Here the scikit-learn "RandomForestClassifier" is imported from the "ensemble" module and a parameter grid search is performed with four different values of the "n_estimators" parameter.
 
 # Remote Connections
 
