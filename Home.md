@@ -2,11 +2,6 @@
 
 This wiki is the main center for documentation on the Turku Event Extraction System (TEES), and contains the user guide and background information on the project. For the Python module interface, see the [API documentation](http://jbjorne.github.com/TEES/apidoc/TEES-module.html).
 
-# New in TEES 2.1!
-
-1. [Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
-1. [Precalculated TEES analyses](https://sourceforge.net/projects/tees/files/analyses/) for several corpora
-
 # Documentation
 1. [Quick Start](https://github.com/jbjorne/TEES/wiki/QuickStart)
 1. [TEES Overview](https://github.com/jbjorne/TEES/wiki/TEES-Overview)
@@ -17,6 +12,7 @@ This wiki is the main center for documentation on the Turku Event Extraction Sys
 ## Advanced Topics
 1. [Building SVM Examples](https://github.com/jbjorne/TEES/wiki/Building-SVM-Examples)
 1. [Extending TEES](https://github.com/jbjorne/TEES/wiki/Extending-TEES)
+1. [Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
 
 ## Appendices
 1. [List of TEES programs](https://github.com/jbjorne/TEES/wiki/Programs)
