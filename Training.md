@@ -18,6 +18,24 @@ The optional remote connection switch (-c) allows you to send the time-consuming
 
 Other options for train.py largely depend on whether you are training a single-stage or multi-stage detector. A single stage detector does one round of machine learning, such as EdgeDetector, EntityDetector or ModifierDetector. A multi-stage detector consists of several single-stage detector forming a pipeline, e.g. the EventDetector first detects trigger words with an EntityDetector, then event argumenst with and EdgeDetector and finally builds valid event structures with an UnmergingDetector. The EventDetector can also use a ModifierDetector to predict _negation_ and _speculation_ if these modifiers have been annotated in the training data. The Detector-class to use is determined automatically if the task argument is used, or it can be defined manually, as the command to import a named Detector-class. If a single-stage detector is used, the "example-*" arguments are used for its settings, and if an EventDetector is used, the arguments named with its subcomponents are used.
 
+# Example Builder and Classifier Options
+
+When training a model with the -t (task) switch example generation and classifier parameters are defined automatically. It is however possibly to override all these settings, or to defined all such settings manually without using the -t (task) setting.
+
+## Example Builder Options
+
+The example builders construct the class + feature vector examples for use by the classifier. The "*Style" arguments of train.py can be used to toggle specific settings for example generation. In the case of a SingleStageDetector, "--exampleStyle" is used for the only ExampleBuilder the detector uses. In the case of an EventDetector, the "--triggerStyle", "--edgeStyle", "--unmergingStyle" and "--modifierStyle" parameters can be used. Available example generation styles are defined in the __init__-methods of the corresponding example builder class.
+
+An example of using custom example generation styles can be seen with the DDI11 task. This tasks proposes two variants, one where only drug-drug interaction edges are detected, and one where also drug name entities must be detected. By default, the drug name entities in this corpus are marked with the attribute "given", so when analysing the corpus TEES sees that entities don't have to be detected, and will use a SingleStageDetector. However, if we wish to train for the task variant with entity detection, we can give the following command:
+
+`python train.py -t DDI11 --detector Detectors.EventDetector --triggerStyle  names:build_for_nameless:ddi13_features:drugbank_features -o [OUTDIR]`
+
+Here we use the task setting DDI11, but override the automatically chosen SingleStageDetector with the "--detector"-argument. Since entities in the DDI11 corpus are marked as "given", the EntityExampleBuilder will by default ignore them. Thus, "--triggerStyle" is used to customize example generation. The style argument "names" ensures that the EntityExampleBuilder will generate examples for the "given" entities and the style argument "build_for_nameless" causes EntityExampleBuilder to process all sentences. Finally, the "ddi13_features" and "drugbank_features" are used to enable task-specific feature generators.
+
+The above example is also available as a predefined -t (task) setting "DDI11-FULL".
+
+## Example Builder Options
+
 # Remote Connections
 
 If the remote connection is not set when training, all the SVM models are trained on the local machine, which can be a very time consuming process. If you have access to a cluster computer, using a remote connection can save a lot of time.
