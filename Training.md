@@ -34,7 +34,19 @@ Here we use the task setting DDI11, but override the automatically chosen Single
 
 The above example is also available as a predefined -t (task) setting "DDI11-FULL".
 
-## Example Builder Options
+## Classifier options
+
+As with example generation, also classification can be customized. In the case of a SingleStageDetector, "--exampleParams" is used for the only classification. In the case of an EventDetector, the "--triggerParams", "--edgeParams", "--unmergingParams" and "--modifierParams" settings can be used.
+
+The classifier parameters by default use the SVM-MultiClass classifier. A typical example of "--exampleParams" would be "c=5000,10000,20000,50000,100000", a grid search for the best regularization parameter. However, classifier parameters can be used to apply a different classifier. The classifiers available in TEES are:
+
+| Classifier | Purpose |
+| Classifiers.SVMMultiClassClassifier | The default support vector machine classifier |
+| Classifiers.ScikitClassifier | An interface to the scikit-learn library |
+| Classifiers.AllTrueClassifier | A dummy classifier that always predicts the positive class. For testing of binary classifications |
+| Classifiers.AllCorrectClassifier | A dummy classifier that always predicts the correct, gold answer. For testing of classification pipelines.
+
+### Classifier options
 
 # Remote Connections
 
