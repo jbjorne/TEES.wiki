@@ -28,7 +28,7 @@ The example builders construct the class + feature vector examples for use by th
 
 An example of using custom example generation styles can be seen with the DDI11 task. This tasks proposes two variants, one where only drug-drug interaction edges are detected, and one where also drug name entities must be detected. By default, the drug name entities in this corpus are marked with the attribute "given", so when analysing the corpus TEES sees that entities don't have to be detected, and will use a SingleStageDetector. However, if we wish to train for the task variant with entity detection, we can give the following command:
 
-`python train.py -t DDI11 --detector Detectors.EventDetector --triggerStyle  names:build_for_nameless:ddi13_features:drugbank_features -o [OUTDIR]`
+```python train.py -t DDI11 --detector Detectors.EventDetector --triggerStyle  names:build_for_nameless:ddi13_features:drugbank_features -o [OUTDIR]```
 
 Here we use the task setting DDI11, but override the automatically chosen SingleStageDetector with the "--detector"-argument. Since entities in the DDI11 corpus are marked as "given", the EntityExampleBuilder will by default ignore them. Thus, "--triggerStyle" is used to customize example generation. The style argument "names" ensures that the EntityExampleBuilder will generate examples for the "given" entities and the style argument "build_for_nameless" causes EntityExampleBuilder to process all sentences. Finally, the "ddi13_features" and "drugbank_features" are used to enable task-specific feature generators.
 
@@ -51,13 +51,13 @@ The classifier parameters by default use the SVM-MultiClass classifier. A typica
 
 Of the alternative classifiers, the ScikitClassifier is probably of the most interest. It enables the use of any scikit-learn classifier with TEES. In order to use scikit-learn it must be installed on the system. To use e.g. the scikit-learn SVC classifier with a single example builder, the following parameters can be used:
 
-`--exampleParams TEES.classifier=ScikitClassifier:scikit=svm.SVC:C=10,20,50,80,100,120,150,200,500,1000:probability`
+```--exampleParams TEES.classifier=ScikitClassifier:scikit=svm.SVC:C=10,20,50,80,100,120,150,200,500,1000:probability```
 
 Here the "TEES.classifier" parameter imports the ScikitClassifier from the Classifiers subdirectory. The "scikit" parameter in turn imports the "SVC" classifier from the scikit-learn module "svm". Finally, the "C" and "probability" parameters are passed on to the scikit-learn classifier object. The "C" parameter has multiple values, so a parameter grid search is performed. The "probability" parameter is given no explicit value, so it defaults to True. By using the "probability" setting confidence estimates are generated for the predicted elements, just like with the SVMMultiClassClassifier.
 
 All scikit-learn classifiers that support sparse feature vectors should be usable with TEES. As another example, to use the RandomForestClassifier, the following parameters can be used:
 
-`TEES.classifier=ScikitClassifier:scikit=ensemble.RandomForestClassifier:n_estimators=5,10,50,100`
+```--exampleParams TEES.classifier=ScikitClassifier:scikit=ensemble.RandomForestClassifier:n_estimators=5,10,50,100```
 
 Here the scikit-learn "RandomForestClassifier" is imported from the "ensemble" module and a parameter grid search is performed with four different values of the "n_estimators" parameter.
 
