@@ -4,7 +4,7 @@ All of these steps are handled by the TEES Preprocessor. The Preprocessor is run
 
 The Preprocessor is located at Detectors/Preprocessor.py. It defines a pipeline that consists (by default) of the following steps:
 
-1. **CONVERT**: The mandatory first step for processing the input. The input can be either a text file or an Interaction XML file.
+1. **CONVERT**: The mandatory first step for processing the input. The input can be either a text file or an Interaction XML file (with various levels of preprocessing already done). For demonstration purposes a PubMed abstract can be preprocessed by giving its id number as the input. 
 1. **SPLIT-SENTENCES**: The 'text' attribute of 'document' elements is divided into individual 'sentence' elements using the GENIA Sentence Splitter.
 1. **NER**: Protein and gene named entities are detected using the BANNER Named Entity Recognizer.
 1. **BLLIP_BIO_CONST**: Constituency parsing is performed using the BLLIP parser together with the McClosky biomodel to generate Penn syntactic parse trees.
