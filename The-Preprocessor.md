@@ -1,1 +1,3 @@
-# 
+Most event and relation extraction approaches, TEES included, rely on automated syntactic analyses such as parsing and named entity recognition. Before TEES can be used to detect relations and events in sentences, the named entities between which relations can exist must be detected, and the text must be syntactically parsed to generate a dependency parse from which features are built for relation and event argument detection.
+
+All of these steps are handled by the TEES Preprocessor. The Preprocessor is run automatically as part of the classify.py and train.py programs, so in basic event extraction use cases you don't need to directly interact with the Preprocessor. However, the Preprocessor can also be used separately, to produce customized analyses for corpora to be used with TEES or even a completely different text mining tool. As with all TEES components, the Preprocessor produces its output in the shared Interaction XML file format.
