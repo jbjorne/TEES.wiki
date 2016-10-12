@@ -24,7 +24,7 @@ The input can be also given as a text file or an Interaction XML file. If an Int
 
 # Error Tolerance
 
-Some of the tools used in the preprocessing pipeline can either crash or go to an infinite loop when encountering some unusual text structures (See [Björne et al. 2010](http://bioinformatics.oxfordjournals.org/content/26/12/i382.long)). The TEES Preprocessor was designed for batch processing of large (PubMed scale) datasets and to minimize the impact of such preprocessing errors. Therefore, the tools in the preprocessing pipeline are run through a wrapper that follows their progress and when detecting an error skips just the problematic sentence. This means that parsing errors in individual sentences _will not halt_ the TEES Preprocessor process. Please check the preprocessing log files and the output files to see what the parsing coverage for your documents is.
+Some of the tools used in the preprocessing pipeline can either crash or go to an infinite loop when encountering some unusual text structures (See [Björne et al. 2010](http://bioinformatics.oxfordjournals.org/content/26/12/i382.long)). The TEES Preprocessor was designed for batch processing of large (PubMed scale) datasets and to minimize the impact of such preprocessing errors. Therefore, the tools in the preprocessing pipeline are run through a wrapper that follows their progress and when detecting an error skips just the problematic sentence. This means that parsing errors in individual sentences _will not halt_ the TEES Preprocessor process. Therefore, please check the preprocessing log files and the output files to see what the parsing coverage for your documents is.
 
 # Customizing the Preprocessor
 
