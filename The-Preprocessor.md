@@ -22,6 +22,10 @@ The PubMed abstract will be downloaded and processed with the preprocessing pipe
 
 The input can be also given as a text file or an Interaction XML file. If an Interaction XML file is used for the entire preprocessing pipeline, it should consist of only 'document' elements which have no nested elements and the text of the document stored in its 'text' attribute.
 
+# Error Tolerance
+
+Some of the tools used in the preprocessing pipeline can either crash or go to an infinite loop when encountering some unusual text structures (See [Björne et al. 2010](http://bioinformatics.oxfordjournals.org/content/26/12/i382.long)). The TEES Preprocessor was designed for batch processing of large (PubMed scale) datasets and to minimize the impact of such preprocessing errors. Therefore, the tools in the preprocessing pipeline are run through a wrapper that follows their progress and when detecting an error skips just the problematic sentence. This means that parsing errors in individual sentences _will not halt_ the TEES Preprocessor process. Please check the preprocessing log files and the output files to see what the parsing coverage for your documents is.
+
 # Customizing the Preprocessor
 
 If the Preprocessor is run separately, this is usually done in order to remove some preprocessing steps, perhaps in order to perform these outside the TEES preprocessing pipeline. [TEES stepwise processing rules](https://github.com/jbjorne/TEES/wiki/Training#stepwise-processing) can be used to omit one or more processing steps. For example, if we wanted to just parse the input corpus but do no named entity recognition (and thus have no need for head token detection either) the following command could be used:
