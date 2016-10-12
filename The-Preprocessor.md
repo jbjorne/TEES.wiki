@@ -30,6 +30,6 @@ If the Preprocessor is run separately, it is usually done in order to remove som
 
 # Customizing Parsing
 
-** NOTE: This feature is currently available only in the 'development' branch of TEES **
+**NOTE: This feature is currently available only in the 'development' branch of TEES**
 
 The TEES Preprocessor uses on the BLLIP and Stanford parsers for syntactic parsing.
