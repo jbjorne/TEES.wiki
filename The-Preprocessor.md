@@ -42,8 +42,8 @@ The different parsing options are:
 1. **STANFORD**: The Stanford parser is used to tokenize the text and build the Penn syntax trees.
 
 ### Dependency Parser
-1. "STANFORD": The Stanford parser is used to generate dependencies with the tokenization from the constituency parsing step.
-1. "STANFORD_CONVERT": The Stanford parser is used to convert the penn parse tree from the constituency parsing step into dependencies.
+1. **STANFORD**: The Stanford parser is used to generate dependencies with the tokenization from the constituency parsing step.
+1. **STANFORD_CONVERT**: The Stanford parser is used to convert the penn parse tree from the constituency parsing step into dependencies.
 
 For example, to parse an input file using only the Stanford parser the following command can be used:
 
