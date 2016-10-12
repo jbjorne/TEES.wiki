@@ -18,6 +18,18 @@ The various programs used in the Preprocessor pipeline are installed with the co
 
 `python classify.py -m GE11 -i 9668063 -o [OUTPUT]`
 
+The PubMed abstract will be downloaded and processed with the preprocessing pipeline to split the text into sentences (with the GENIA Sentence Splitter), detect named entities (with BANNER) and parse the text (with BLLIP Parser using David McClosky's biomodel followed by conversion to the Stanford dependency format). The output file is stored in the [Interaction XML](https://github.com/jbjorne/TEES/wiki/Interaction-XML) format.
 
+The input can be also given as a text file or an Interaction XML file. If an Interaction XML file is used for the entire preprocessing pipeline, it should consist of only 'document' elements which have no nested elements and the text of the document stored in the 'text' attribute.
 
+# Customizing the Preprocessor
 
+If the Preprocessor is run separately, it is usually done in order to remove some preprocessing steps, perhaps in order to perform these outside the TEES preprocessing pipeline. [TEES stepwise processing rules](https://github.com/jbjorne/TEES/wiki/Training#stepwise-processing) can be used to omit one or more processing steps. For example, if we wanted to just parse the input corpus but do no named entity recognition (and thus also not needing to do head token detection) the following command could be used:
+
+`python classify.py -m GE11 -i [INPUT] -o [OUTPUT] --omitSteps NER,FIND-HEADS`
+
+# Customizing Parsing
+
+** NOTE: This feature is currently available only in the 'development' branch of TEES **
+
+The TEES Preprocessor uses on the BLLIP and Stanford parsers for syntactic parsing.
