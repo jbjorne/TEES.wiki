@@ -12,7 +12,7 @@ For a thorough explanation of the TEES approach please refer to the dissertation
 1. [Training, Remote Connections and Process Control](https://github.com/jbjorne/TEES/wiki/Training)
 
 ## Advanced Topics
-1. [The Preprocessing Pipeline](https://github.com/jbjorne/TEES/wiki/The-Preprocessor)
+1. [Using the Preprocessor for NER and Syntactic Parsing](https://github.com/jbjorne/TEES/wiki/The-Preprocessor)
 1. [Building SVM Examples](https://github.com/jbjorne/TEES/wiki/Building-SVM-Examples)
 1. [Extending TEES](https://github.com/jbjorne/TEES/wiki/Extending-TEES)
 1. [Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
