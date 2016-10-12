@@ -4,8 +4,8 @@ All of these steps are handled by the TEES Preprocessor. The Preprocessor is run
 
 The Preprocessor is located at Detectors/Preprocessor.py. It defines a pipeline that consists (by default) of the following steps:
 
-1. **CONVERT**: The mandatory first step for processing the input. The input can be either a text file or an Interaction XML file (with various levels of preprocessing already done). For demonstration purposes a PubMed abstract can be preprocessed by giving its id number as the input. 
-1. **SPLIT-SENTENCES**: The 'text' attribute of 'document' elements is divided into individual 'sentence' elements using the [GENIA Sentence Splitter](http://www.nactem.ac.uk/y-matsu/geniass/).
+1. **CONVERT**: The mandatory first step for processing the input. The input can be either a text file or an Interaction XML file (with various levels of preprocessing already done). For demonstration purposes a PubMed abstract can be downloaded by giving its id number as the input. 
+1. **SPLIT-SENTENCES**: The 'text' attribute of 'document' XML elements is divided into individual 'sentence' elements using the [GENIA Sentence Splitter](http://www.nactem.ac.uk/y-matsu/geniass/).
 1. **NER**: Protein and gene named entities are detected using the [BANNER Named Entity Recognizer](http://banner.sourceforge.net/).
 1. **BLLIP_BIO_CONST**: Constituency parsing is performed using the [BLLIP parser together with the McClosky biomodel](http://bllip.cs.brown.edu/resources.shtml) to generate Penn syntactic parse trees.
 1. **STANFORD_CONVERT_DEP**: The Penn parse trees are converted into typed dependencies using the converter option of the [Stanford parser](http://nlp.stanford.edu/software/lex-parser.shtml).
@@ -14,25 +14,25 @@ The Preprocessor is located at Detectors/Preprocessor.py. It defines a pipeline 
 
 # Running the Preprocessor
 
-The various programs used in the Preprocessor pipeline are installed with the configure.py program. After configuration is done, the Preprocessor is used automatically via classify.py or train.py, but can also be called directly. To run the default biomedical preprocessing pipeline for a single PubMed abstract, the following code can be used:
+The various programs used in the Preprocessor pipeline are installed with the configure.py program. After configuration is done, the Preprocessor is used automatically as part of classify.py or train.py, but can also be called directly. To run the default biomedical preprocessing pipeline for a single PubMed abstract, the following code can be used:
 
-`python Preprocessor.py -m GE11 -i 9668063 -o [OUTPUT]`
+`python Preprocessor.py -i 9668063 -o [OUTPUT]`
 
-The PubMed abstract will be downloaded and processed with the preprocessing pipeline to split the text into sentences (with the GENIA Sentence Splitter), detect named entities (with BANNER) and parse the text (with BLLIP Parser using David McClosky's biomodel followed by conversion to the Stanford dependency format). The output file is stored in the [Interaction XML](https://github.com/jbjorne/TEES/wiki/Interaction-XML) format.
+The PubMed abstract will be downloaded and processed with the preprocessing pipeline to split the text into sentences (with the GENIA Sentence Splitter), detect named entities (with BANNER) and parse the text (with the BLLIP Parser using David McClosky's biomodel followed by conversion to the Stanford dependency format). The output file is stored in the [Interaction XML](https://github.com/jbjorne/TEES/wiki/Interaction-XML) format.
 
-The input can be also given as a text file or an Interaction XML file. If an Interaction XML file is used for the entire preprocessing pipeline, it should consist of only 'document' elements which have no nested elements and the text of the document stored in the 'text' attribute.
+The input can be also given as a text file or an Interaction XML file. If an Interaction XML file is used for the entire preprocessing pipeline, it should consist of only 'document' elements which have no nested elements and the text of the document stored in its 'text' attribute.
 
 # Customizing the Preprocessor
 
-If the Preprocessor is run separately, it is usually done in order to remove some preprocessing steps, perhaps in order to perform these outside the TEES preprocessing pipeline. [TEES stepwise processing rules](https://github.com/jbjorne/TEES/wiki/Training#stepwise-processing) can be used to omit one or more processing steps. For example, if we wanted to just parse the input corpus but do no named entity recognition (and thus also not needing to do head token detection) the following command could be used:
+If the Preprocessor is run separately, this is usually done in order to remove some preprocessing steps, perhaps in order to perform these outside the TEES preprocessing pipeline. [TEES stepwise processing rules](https://github.com/jbjorne/TEES/wiki/Training#stepwise-processing) can be used to omit one or more processing steps. For example, if we wanted to just parse the input corpus but do no named entity recognition (and thus have no need for head token detection either) the following command could be used:
 
-`python Preprocessor.py -m GE11 -i [INPUT] -o [OUTPUT] --omitSteps NER,FIND-HEADS`
+`python Preprocessor.py -i [INPUT] -o [OUTPUT] --omitSteps NER,FIND-HEADS`
 
 # Customizing Parsing
 
 **NOTE: This feature is currently available only in the 'development' branch of TEES**
 
-The TEES Preprocessor uses on the BLLIP and Stanford parsers for syntactic parsing. However, there are multiple ways these parsers can be used to produce parses usable for various text mining purposes. To make the customization of the Preprocessor easier, the command line arguments '--constParser' (constituency parser) and '--depParse' (dependency parser) can be used to choose from predefined alternative preprocessing pipelines. The basic approach is that the constituency parser is first used to tokenize the text and to generate the penn syntax trees. Then, the dependency parser is used to generate dependencies based on either the tokenization or the tokenization and the penn syntax trees if the conversion options is used.
+The TEES Preprocessor uses the BLLIP and Stanford parsers for syntactic parsing. However, there are multiple ways these parsers can be used to produce parses usable for various text mining purposes. To make the customization of the Preprocessor easier, the command line arguments '--constParser' (constituency parser) and '--depParser' (dependency parser) can be used to choose from predefined alternative preprocessing pipelines. The constituency parser is first used to tokenize the text and to generate the Penn syntax trees. Then, the dependency parser is used to generate dependencies based on the tokenization, or the tokenization and the penn syntax trees, if the conversion option is used.
 
 The different parsing options are:
 
