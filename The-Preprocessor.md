@@ -36,7 +36,7 @@ If the Preprocessor is run separately, this is usually done in order to remove s
 
 The parameters for individual preprocessing steps can be configured using the '--parameters' command line option. These parameters are defined in the format of STEP.PARAMETER=VALUE, with multiple parameters separated by a comma. For example, to run a preprocessing pipeline where the 'debug' and 'outputFormat' parameters of the Stanford processor are modified, the following command could be used:
 
-`python Preprocessor.py -i [INPUT] -o [OUTPUT] --omitSteps STANFORD-DEP.outputFormat=typedDependencies,STANFORD-DEP.debug=True`
+`python Preprocessor.py -i [INPUT] -o [OUTPUT] --parameters STANFORD-DEP.outputFormat=typedDependencies,STANFORD-DEP.debug=True`
 
 ## Customizing Parsing
 
