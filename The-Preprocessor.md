@@ -54,7 +54,7 @@ Output | Example | Result
 ------ | ------- | ------
 Filename | /tmp/corpus.xml | Interaction XML is saved to a file
 Filename with wildcard | /tmp/corpus-*.xml | Subsets (usually train, devel and test) are saved to their own Interaction XML files
-Path with file type | /tmp/corpus/*.txt | Export the corpus documents (txt) or the parses (e.g. conll) into one of the supported formats
+Path with file type | /tmp/corpus/*.txt | Export the corpus documents (txt, a1 or a2) or the parses (e.g. conll) into one of the supported formats
 
 ## Examples
 
