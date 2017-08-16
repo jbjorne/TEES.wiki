@@ -78,7 +78,7 @@ Here a PubMed abstract is downloaded by giving its ID for the 'LOAD' step. Then,
 
 This preprocessing pipeline is the same as the one performed automatically by 'classify.py' when classifying unpreprocessed input.
 
-# Reparsing an existing corpus
+## Reparsing an existing corpus
 
 Sometimes, you may wish to reparse an existing corpus (usually with a different parser). To reparse a corpus, the following pipeline can be used:
 
@@ -86,7 +86,7 @@ Sometimes, you may wish to reparse an existing corpus (usually with a different 
 
 Here, all parsing related information is first removed from the GENIA corpus with the steps 'REMOVE_ANALYSES' (removes 'analyses' elements), 'REMOVE_HEADS' (removes entity head offsets) and 'MERGE_SENTENCES' (removes sentences and moves entities and interactions back under document elements). After all parse information has been removed, the default parsing pipeline as run using the same steps as in the previous example.
 
-# Inserting parses to an existing corpus
+## Inserting parses to an existing corpus
 
 Similarly to reparsing, existing parses can be imported from common parser formats. Currently supported formats include the Penn Treebank (ptb), Stanford Dependencies (sd), CoNLL (conll, conllx, and conllu), CoreNLP (corenlp), EPE json (epe) and simple tokenized text with one sentence per line (tt). The parser output for each 'document' element must be saved to a file named using the document's 'origId' attribute as the file name and the parse type as the extension, for example "1527859.conll".
 
@@ -100,7 +100,7 @@ Then, we will remove all parsing and sentence splitting information from the sam
 
 Here the directory of the parse files is defined as an argument of the 'IMPORT_PARSE' preprocessing step. Sentence splitting has been removed with the 'REMOVE_HEADS' step, but the 'IMPORT_PARSE' step uses the sentence division from the CoNLL files to redivide the document elements into sentences.
 
-# Error Tolerance
+## Error Tolerance
 
 Some of the tools used in the preprocessing pipeline can either crash or go to an infinite loop when encountering some unusual text structures (See [Björne et al. 2010](http://bioinformatics.oxfordjournals.org/content/26/12/i382.long)). The TEES Preprocessor was designed for batch processing of large (PubMed scale) datasets and to minimize the impact of such preprocessing errors. Therefore, the tools in the preprocessing pipeline are run through a wrapper that follows their progress and when detecting an error skips just the problematic sentence. This means that parsing errors in individual sentences _will not halt_ the TEES Preprocessor process. 
 
