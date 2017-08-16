@@ -78,13 +78,27 @@ Here a PubMed abstract is downloaded by giving its ID for the 'LOAD' step. Then,
 
 This preprocessing pipeline is the same as the one performed automatically by 'classify.py' when classifying unpreprocessed input.
 
-# Inserting parses to an existing corpus
+# Reparsing an existing corpus
 
-Sometimes, you may wish to reparse an existing corpus (usually with a different parser), or to insert parses from an external source into an existing corpus. To reparse a corpus, the following pipeline can be used:
+Sometimes, you may wish to reparse an existing corpus (usually with a different parser). To reparse a corpus, the following pipeline can be used:
 
 `python preprocess.py -i GE09 -o /tmp/GE09-*.xml --steps LOAD,REMOVE_ANALYSES,REMOVE_HEADS,MERGE_SENTENCES,GENIA_SPLITTER,BLLIP_BIO,STANFORD_CONVERT,SPLIT_NAMES,FIND_HEADS,SAVE`
 
 Here, all parsing related information is first removed from the GENIA corpus with the steps 'REMOVE_ANALYSES' (removes 'analyses' elements), 'REMOVE_HEADS' (removes entity head offsets) and 'MERGE_SENTENCES' (removes sentences and moves entities and interactions back under document elements). After all parse information has been removed, the default parsing pipeline as run using the same steps as in the previous example.
+
+# Inserting parses to an existing corpus
+
+Similarly to reparsing, existing parses can be imported from common parser formats. Currently supported formats include the Penn Treebank (ptb), Stanford Dependencies (sd), CoNLL (conll, conllx, and conllu), CoreNLP (corenlp), EPE json (epe) and simple tokenized text with one sentence per line (tt). The parser output for each 'document' element must be saved to a file named using the document's 'origId' attribute as the file name and the parse type as the extension, for example "1527859.conll".
+
+As an example, we will first export the default parses of the GE09 corpus development set in the CoNLL format:
+
+`python preprocess.py -i GE09-devel.xml -o "/tmp/GE09-devel-parse/*.conll" --steps LOAD,SAVE`
+
+Then, we will remove all parsing and sentence splitting information from the same GE09 corpus file and re-insert the parses from the CoNLL format files exported in the previous step:
+
+`python preprocess.py -i GE09-devel.xml -o "/tmp/GE09-devel-imported-parse.xml" --steps "LOAD,REMOVE_ANALYSES,REMOVE_HEADS,MERGE_SENTENCES,IMPORT_PARSE(parseDir='/tmp/GE09-devel-parse'),SPLIT_NAMES,FIND_HEADS,SAVE"`
+
+Here the directory of the parse files is defined as an argument of the 'IMPORT_PARSE' preprocessing step. Sentence splitting has been removed with the 'REMOVE_HEADS' step, but the 'IMPORT_PARSE' step uses the sentence division from the CoNLL files to redivide the document elements into sentences.
 
 # Error Tolerance
 
