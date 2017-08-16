@@ -32,7 +32,9 @@ As an example of a real preprocessing pipeline, let's analyze the contents of th
 
 This preprocessing pipeline will load (with the step 'LOAD') the BioNLP'09 Shared Task corpus (GE09), merging its train, devel and test sets into a single Interaction XML file. Next, the step 'ANALYZE_STRUCTURE' receives as its input the output from the 'LOAD' step (the Interaction XML) and will show a list of the annotation types within this corpus. Since 'ANALYZE_STRUCTURE' has no output argument, we don't need to define the '-o' option.
 
-To see how arguments can be passed directly to the preprocessing steps, please
+To see how arguments can be passed directly to the preprocessing steps, we can run the above example with the equivalent command:
+
+`python preprocess.py --steps "LOAD(input='GE09'),ANALYZE_STRUCTURE"`
 
 # Loading and Saving
 
