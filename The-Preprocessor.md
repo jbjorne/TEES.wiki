@@ -14,7 +14,7 @@ To use the preprocessor to process your data, you must define a pipeline of one 
 
 `python preprocess.py -i [INPUT] -o [OUTPUT] --steps A,B,C`
 
-Each step takes at least the arguments 'input' and 'output', with optional, other arguments shown in the step list. As a convenience, the 'input' argument of the first step and the 'output' argument of the last step can be defined separately with the '--input' (or '-i') and --output (or '-o') command line options. Therefore, the above example command is identical with the command:
+Each step takes at least the arguments 'input' and 'output', with optional other arguments shown in the step list. As a convenience, the 'input' argument of the first step and the 'output' argument of the last step can be defined separately with the '--input' (or '-i') and --output (or '-o') command line options. Therefore, the above example command is identical with the command:
 
 `python preprocess.py --steps "A(input='[INPUT]'),B,C(output='[OUTPUT]')"`
 
