@@ -72,7 +72,7 @@ The Interaction XML file format consists of 'document' elements (representing sp
 
 # Parsing, NER and Other Analyses
 
-The TEES preprocessor contains a number of wrappers for different parsers. Most of these parsers can be installed using the 'configure.py' program. Using the parsers, it is possible to preprocess any Interaction XML file (or even plain txt documents) into a form usable for event extraction. As an example, let's download a PubMed abstract and prepare it for classification with TEES. Please not that you will need to have installed the GENIA Sentence Splitter BANNER Named Entity Recognizer and the BLLIP and Stanford Parser tools with 'configure.py' before trying this example.
+The TEES preprocessor contains a number of wrappers for different parsers. Most of these parsers can be installed using the 'configure.py' program. Using the parsers, it is possible to preprocess any Interaction XML file (or even plain txt documents) into a form usable for event extraction. As an example, let's download a PubMed abstract and prepare it for classification with TEES. Please note that you will need to have installed the GENIA Sentence Splitter BANNER Named Entity Recognizer and the BLLIP and Stanford Parser tools with 'configure.py' before trying this example.
 
 `python preprocess.py -i 9668063 -o /tmp/PM-9668063.xml --steps LOAD,GENIA_SPLITTER,BANNER,BLLIP_BIO,STANFORD_CONVERT,SPLIT_NAMES,FIND_HEADS,SAVE`
 
