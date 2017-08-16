@@ -86,7 +86,7 @@ Sometimes, you may wish to reparse an existing corpus (usually with a different 
 
 `python preprocess.py -i GE09 -o /tmp/GE09-*.xml --steps LOAD,REMOVE_ANALYSES,REMOVE_HEADS,MERGE_SENTENCES,GENIA_SPLITTER,BLLIP_BIO,STANFORD_CONVERT,SPLIT_NAMES,FIND_HEADS,SAVE`
 
-Here, all parsing related information is first removed from the GENIA corpus with the steps 'REMOVE_ANALYSES' (removes 'analyses' elements), 'REMOVE_HEADS' (removes entity head offsets) and 'MERGE_SENTENCES' (removes sentences and moves entities and interactions back under document elements). After all parse information has been removed, the default parsing pipeline as run using the same steps as in the previous example.
+Here, all parsing related information is first removed from the GENIA corpus with the steps 'REMOVE_ANALYSES' (removes 'analyses' elements), 'REMOVE_HEADS' (removes entity head offsets) and 'MERGE_SENTENCES' (removes sentences and moves entities and interactions back under document elements). After all parse information has been removed, the default parsing pipeline is run using the same steps as in the previous example.
 
 ## Inserting parses to an existing corpus
 
