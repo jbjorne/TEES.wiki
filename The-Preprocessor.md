@@ -2,7 +2,7 @@
 
 The Preprocessor consists of a general pipeline of processing steps used to perform various operations on text corpora in the [Interaction XML](https://github.com/jbjorne/TEES/wiki/Interaction-XML) format. Most commonly, the Preprocessor is used to import a corpus into the Interaction XML format and run syntactic parsing, named entity recognition and other supporting analyses required for event extraction. The preprocessed Interaction XML files can then be used for training a new TEES model, or events can be extracted from them by classification.
 
-The Preprocessor is run automatically as part of the classify.py and train.py programs, so in basic event extraction use cases you don't need to directly interact with the Preprocessor. However, the Preprocessor can also be used separately, for example to produce customized analyses for corpora to be used with TEES or even a completely different text mining tool. The Preprocessor is used via the 'preprocess.py' program, available on the main level of the TEES package.
+The Preprocessor is run automatically as part of the classify.py and train.py programs, so in basic event extraction use cases you don't need to directly interact with the Preprocessor. However, the Preprocessor can also be used separately, for example to produce customized analyses for corpora to be used with TEES or with a completely different text mining tool. The Preprocessor is used via the 'preprocess.py' program, available on the main level of the TEES package.
 
 # The Preprocessor Command Line Interface
 
