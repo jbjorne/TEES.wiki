@@ -8,14 +8,15 @@ For a thorough explanation of the TEES approach please refer to the dissertation
 1. [Quick Start](https://github.com/jbjorne/TEES/wiki/QuickStart)
 1. [TEES Overview](https://github.com/jbjorne/TEES/wiki/TEES-Overview)
 1. [Interaction XML](https://github.com/jbjorne/TEES/wiki/Interaction-XML)
+1. [The Preprocessor](https://github.com/jbjorne/TEES/wiki/The-Preprocessor)
 1. [Classifying and Batch Processing](https://github.com/jbjorne/TEES/wiki/Classifying)
 1. [Training, Remote Connections and Process Control](https://github.com/jbjorne/TEES/wiki/Training)
 
 ## Advanced Topics
-1. [Using the Preprocessor for NER and Syntactic Parsing](https://github.com/jbjorne/TEES/wiki/The-Preprocessor)
 1. [Building SVM Examples](https://github.com/jbjorne/TEES/wiki/Building-SVM-Examples)
 1. [Extending TEES](https://github.com/jbjorne/TEES/wiki/Extending-TEES)
 1. [Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
+1. [Using TEES in the The First Shared Task on Extrinsic Parser Evaluation (EPE 2017)](https://github.com/jbjorne/TEES/wiki/EPE-2017)
 
 ## Appendices
 1. [List of TEES programs](https://github.com/jbjorne/TEES/wiki/Programs)
