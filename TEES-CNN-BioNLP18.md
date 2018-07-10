@@ -1,5 +1,5 @@
 This page describes how to start using the [Keras](https://keras.io/) deep learning library with TEES. For more information please see the publication "Biomedical Event Extraction Using Convolutional Neural Networks and
-Dependency Parsing" (to appear).
+Dependency Parsing" (to appear) and the [supplementary material](https://b2share.eudat.eu/records/bee50aa63b0b404da9c76b29de4d8653).
 
 # Installation
 
