@@ -17,6 +17,7 @@ For a thorough explanation of the TEES approach please refer to the dissertation
 1. [Extending TEES](https://github.com/jbjorne/TEES/wiki/Extending-TEES)
 1. [Using TEES 2.1 in the BioNLP'13 and DDIExtraction 2013 Shared Tasks](https://github.com/jbjorne/TEES/wiki/TEES-2.1)
 1. [Using TEES in the The First Shared Task on Extrinsic Parser Evaluation (EPE 2017)](https://github.com/jbjorne/TEES/wiki/EPE-2017)
+1. [Using the TEES Keras-based convolutional neural network (CNN) models](https://github.com/jbjorne/TEES/wiki/TEES-CNN-BioNLP18)
 
 ## Appendices
 1. [List of TEES programs](https://github.com/jbjorne/TEES/wiki/Programs)
