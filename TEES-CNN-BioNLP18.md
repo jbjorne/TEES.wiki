@@ -13,7 +13,7 @@ Keras models are specific for certain program versions, and although they can wo
 
 ## Installing Word Vectors
 
-The TEES CNN system relies on the biomedical word2vec embeddings dataset by [Pyysalo et al.](bio.nlplab.org/pdf/pyysalo13literature.pdf). Please download the required [word2vec file](http://evexdb.org/pmresources/vec-space-models/wikipedia-pubmed-and-PMC-w2v.bin). Note that this is a very large file, so downloading may take a while. After you have downloaded the file, add the required local settings variable using the TEES configuration program:
+The TEES CNN system relies on the biomedical word2vec embeddings dataset by [Pyysalo et al.](http://bio.nlplab.org/pdf/pyysalo13literature.pdf). Please download the required [word2vec file](http://evexdb.org/pmresources/vec-space-models/wikipedia-pubmed-and-PMC-w2v.bin). Note that this is a very large file, so downloading may take a while. After you have downloaded the file, add the required local settings variable using the TEES configuration program:
 
 `python configure.py --key W2VFILE --value /path/to/wikipedia-pubmed-and-PMC-w2v.bin`
 
@@ -45,4 +45,4 @@ If you use the TEES CNN version, please cite the following publication:
 }
 ```
 
-Please also cite all the resources you use via TEES, e.g. the word2vec embeddings dataset by [Pyysalo et al.](bio.nlplab.org/pdf/pyysalo13literature.pdf).
+Please also cite all the resources you use via TEES, e.g. the word2vec embeddings dataset by [Pyysalo et al.](http://bio.nlplab.org/pdf/pyysalo13literature.pdf).
