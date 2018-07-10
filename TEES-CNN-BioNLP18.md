@@ -19,7 +19,7 @@ The TEES CNN system relies on the biomedical word2vec embeddings dataset by [Pyy
 
 Alternatively, you can manually add to your TEES local settings file the required variable:
 
-`W2VFILE=/path/to/wikipedia-pubmed-and-PMC-w2v.bin`
+`W2VFILE = '/path/to/wikipedia-pubmed-and-PMC-w2v.bin'`
 
 # Classifying with Pre-trained TEES Keras CNN models
 
