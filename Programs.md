@@ -23,6 +23,8 @@ Many TEES modules can be used as independent programs. In addition to the main p
 |:-----------|:-----------|:-----------|
 | SVMMultiClassClassifier.py | Classifiers | Joachims SVM Multiclass classifier wrapper |
 | SVMMultiClassModelUtils.py | Classifiers | Joachims SVM Multiclass model file processing |
+| StructureAnalyzer.py | Detectors | Calculate f-score and other statistics |
+| AveragingMultiClassEvaluator.py | Evaluators | Calculate f-score and other statistics |
 | BioNLP11GeniaTools.py | Evaluators | Evaluate BioNLP Shared Task predictions |
 | Evaluator.py | Evaluators | Calculate f-score and other statistics |
 | ExampleBuilder.py | ExampleBuilders | Build machine learning examples from interaction XML |
@@ -34,8 +36,9 @@ Many TEES modules can be used as independent programs. In addition to the main p
 | Release.py | Utils | Make TEES release files |
 | DDITools.py | Utils/Convert | Tools for the DDI'11 Shared Task |
 | SubtiWiki.py | Utils/Convert | Extract information from SubtiWiki for the BioNLP'11 REN task |
-| convertBioNLP.py | Utils/Convert | BioNLP'11 Shared Task corpus conversion |
+| convertBioNLP.py | Utils/Convert | BioNLP Shared Task corpus conversion |
 | convertDDI.py | Utils/Convert | DDI'11 Shared Task corpus conversion |
+| convertDDI13.py | Utils/Convert | DDI'13 Shared Task corpus conversion |
 | Analyze.py | Utils/STFormat | ST format statistics |
 | Compare.py | Utils/STFormat | Compare event distribution |
 | ConvertXML.py | Utils/STFormat | Conversion between BioNLP ST format and Interaction XML |
