@@ -57,6 +57,8 @@ There are many different parameters that can be used to configure the Keras CNN 
 
 The model parameters affect the construction and parameters of the neural network. The following options can be defined as example style parameters.
 
+**Common parameters**
+
 | Parameter | Default | Description |
 |:-----------|:-----------|:-----------|
 | override | | replace the classification task default values with the user-defined parameters |
@@ -83,7 +85,7 @@ The model parameters affect the construction and parameters of the neural networ
 | ens | 1 | The n-best models to use for an ensemble classifier |
 | train | | The fraction of the combined training and development sets to use as the training set when building a mixed model ensemble |
 
-Stage-specific parameters
+**Stage specific parameters**
 
 | Detector | Parameter | Default | Description |
 |:-----------|:-----------|:-----------| :-----------|
