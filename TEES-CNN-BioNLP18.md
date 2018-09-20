@@ -29,7 +29,7 @@ Download the model(s) you want to use from the [B2Share record](https://b2share.
 
 Please note that the "*-mixed_ensemble" models cannot be used to classify the development set, as their component models have been trained on a randomly redivided sets of corpus training and development set documents.
 
-# Training your own TEES CNN classification models
+# Training your own TEES Keras CNN classification models
 
 Training a Keras CNN neural network model for the TEES system will effectly require hardware acceleration, although small test runs can be performed also on the CPU. Please see the Keras documentation for configuring the training process to use your GPU.
 
