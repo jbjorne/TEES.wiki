@@ -53,7 +53,7 @@ The TEES Keras system does not use an exhaustive grid search to optimize paramet
 
 There are many different parameters that can be used to configure the Keras CNN model trained by the TEES detectors. For a detailed discussion of the neural network used in the system please refer to [Björne et al. (2018)](http://www.aclweb.org/anthology/W18-2311). The overall network structure is the same for all classification tasks and is shown in the image below:
 
-[[TEES-CNN-network.png|width=700px|align=center]]
+[[TEES-CNN-network.png|width=600px|align=center]]
 
 The model parameters affect the construction and parameters of the neural network. The following options can be defined as example style parameters.
 
@@ -116,13 +116,14 @@ If you use the TEES CNN version, please cite the following publication:
 
 ```
 @InProceedings{bjorne18event,
-  author={Bj{\"o}rne, Jari and Salakoski, Tapio},
-  title={Biomedical Event Extraction Using Convolutional Neural Networks and Dependency Parsing},
-  booktitle={BioNLP 2018},
-  year={2018},
-  publisher={Association for Computational Linguistics},
-  location={Melbourne, Australia},
-  note={To appear}
+  author = 	{Bj{\"o}rne, Jari and Salakoski, Tapio},
+  title = 	{Biomedical Event Extraction Using Convolutional Neural Networks and Dependency Parsing},
+  booktitle = 	{Proceedings of the BioNLP 2018 workshop},
+  year = 	{2018},
+  publisher = 	{Association for Computational Linguistics},
+  pages = 	{98--108},
+  location = 	{Melbourne, Australia},
+  url = 	{http://aclweb.org/anthology/W18-2311}
 }
 ```
 
